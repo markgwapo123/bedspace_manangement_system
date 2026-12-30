@@ -10,6 +10,7 @@ const TIMEOUT_PATTERNS = ['aborted', 'timeout', 'timed out'];
 const AUTH_PATTERNS = [
   'jwt',
   'unauthorized',
+  'authentication required',
   'invalid login',
   'invalid credentials',
   'pgrst301',
@@ -76,6 +77,8 @@ const BILL_ACTIVE_TENANT_ONLY_PATTERNS = ['bills can only be created for active 
 const BILL_NOT_FOUND_PATTERNS = ['bill not found'];
 const PAYMENT_NOT_FOUND_PATTERNS = ['payment not found'];
 const BILL_PERIOD_ORDER_PATTERNS = ['billing period end date cannot be earlier than start date'];
+const TENANT_READ_ONLY_PATTERNS = ['profile contact updates are unavailable while in read-only mode'];
+const TENANT_ACCOUNT_REQUIRED_PATTERNS = ['active tenant account required'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -210,6 +213,12 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (BILL_PERIOD_ORDER_PATTERNS.some((p) => text.includes(p))) {
     return 'Billing period end date cannot be earlier than the start date.';
+  }
+  if (TENANT_READ_ONLY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Contact details cannot be updated while your account is in read-only mode.';
+  }
+  if (TENANT_ACCOUNT_REQUIRED_PATTERNS.some((p) => text.includes(p))) {
+    return 'An active tenant account is required to access this section.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

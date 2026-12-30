@@ -19,6 +19,7 @@ export default defineConfig({
           if (id.includes('node_modules/lucide-react/')) return 'icons';
           if (id.includes('/src/pages/admin/')) return 'portal-admin';
           if (id.includes('/src/pages/landlord/')) return 'portal-landlord';
+          if (id.includes('/src/pages/tenant/')) return 'portal-tenant';
           return undefined;
         },
       },

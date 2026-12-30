@@ -817,6 +817,26 @@ export type Database = {
         };
         Returns: Json;
       };
+      tenant_get_portal_overview: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      tenant_list_bills: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      tenant_list_payments: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      tenant_update_profile: {
+        Args: {
+          p_phone?: string | null;
+          p_address?: string | null;
+          p_emergency_contact?: string | null;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       user_role: UserRole;

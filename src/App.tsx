@@ -34,6 +34,11 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PortalPlaceholderPage } from './pages/portal/PortalPlaceholderPage';
 import { SystemStatusPage } from './pages/SystemStatusPage';
+import { TenantBoardingHousePage } from './pages/tenant/TenantBoardingHousePage';
+import { TenantHomePage } from './pages/tenant/TenantHomePage';
+import { TenantPaymentsPage } from './pages/tenant/TenantPaymentsPage';
+import { TenantProfilePage } from './pages/tenant/TenantProfilePage';
+import { TenantRentPage } from './pages/tenant/TenantRentPage';
 
 function RootEntry() {
   const { status, authContext } = useAuth();
@@ -203,46 +208,10 @@ export function AppRoutes() {
 
       {/* Tenant Portal */}
       <Route path="/tenant" element={<TenantLayout />}>
-        <Route
-          index
-          element={
-            <PortalPlaceholderPage
-              title="Tenant Home"
-              description="Overview of your assigned boarding house, room, current rent bill, balance, and recent alerts."
-              upcomingPhase="Phase 09"
-            />
-          }
-        />
-        <Route
-          path="boarding-house"
-          element={
-            <PortalPlaceholderPage
-              title="My Boarding House"
-              description="View your assigned property, room details, monthly rent, and provided contact information."
-              upcomingPhase="Phase 09"
-            />
-          }
-        />
-        <Route
-          path="rent"
-          element={
-            <PortalPlaceholderPage
-              title="My Rent"
-              description="View current and historical monthly rent bills, due dates, and remaining balances."
-              upcomingPhase="Phase 09"
-            />
-          }
-        />
-        <Route
-          path="payments"
-          element={
-            <PortalPlaceholderPage
-              title="Payment History"
-              description="Review your official payment records and bill allocations."
-              upcomingPhase="Phase 09"
-            />
-          }
-        />
+        <Route index element={<TenantHomePage />} />
+        <Route path="boarding-house" element={<TenantBoardingHousePage />} />
+        <Route path="rent" element={<TenantRentPage />} />
+        <Route path="payments" element={<TenantPaymentsPage />} />
         <Route
           path="notifications"
           element={
@@ -253,16 +222,7 @@ export function AppRoutes() {
             />
           }
         />
-        <Route
-          path="profile"
-          element={
-            <PortalPlaceholderPage
-              title="My Profile"
-              description="View personal rental details, update permitted contact details, and change your password."
-              upcomingPhase="Phase 09"
-            />
-          }
-        />
+        <Route path="profile" element={<TenantProfilePage />} />
       </Route>
 
       <Route
