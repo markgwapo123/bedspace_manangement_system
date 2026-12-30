@@ -93,4 +93,28 @@ describe('checkSystemHealth', () => {
       'Unable to reach the server. Please check your connection and try again.',
     );
   });
+
+  it('aborts and returns timeout message when health RPC exceeds timeoutMs', async () => {
+    const status = await checkSystemHealth({
+      env: {
+        ok: true,
+        config: {
+          supabaseUrl: 'https://demo.supabase.co',
+          supabaseAnonKey: 'sb_publishable_demo',
+        },
+      },
+      timeoutMs: 25,
+      invokeHealthRpc: (signal) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => {
+            const abortErr = new Error('The operation was aborted');
+            abortErr.name = 'AbortError';
+            reject(abortErr);
+          });
+        }),
+    });
+
+    expect(status.state).toBe('unreachable');
+    expect(status.message).toBe('The request timed out. Please try again.');
+  });
 });

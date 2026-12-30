@@ -18,8 +18,13 @@ export interface HealthStatus {
 
 export interface HealthCheckDeps {
   readonly env?: EnvValidationResult;
-  readonly invokeHealthRpc?: () => Promise<{ data: unknown; error: unknown }>;
+  readonly timeoutMs?: number;
+  readonly invokeHealthRpc?: (
+    signal: AbortSignal,
+  ) => Promise<{ data: unknown; error: unknown }>;
 }
+
+const DEFAULT_HEALTH_TIMEOUT_MS = 8_000;
 
 function isValidHealthPayload(
   data: unknown,
@@ -45,18 +50,22 @@ export async function checkSystemHealth(
 
   const invoke =
     deps?.invokeHealthRpc ??
-    (async () => {
+    (async (signal: AbortSignal) => {
       const client = getSupabaseClient();
       if (!client) {
         return { data: null, error: new Error('Supabase client unavailable') };
       }
-      const response = await client.rpc('health_check');
+      const response = await client.rpc('health_check').abortSignal(signal);
       return { data: response.data, error: response.error };
     });
 
+  const controller = new AbortController();
+  const timeoutMs = deps?.timeoutMs ?? DEFAULT_HEALTH_TIMEOUT_MS;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const startedAt = performance.now();
+
   try {
-    const { data, error } = await invoke();
+    const { data, error } = await invoke(controller.signal);
     const latencyMs = Math.max(0, Math.round(performance.now() - startedAt));
 
     if (error) {
@@ -89,5 +98,7 @@ export async function checkSystemHealth(
       message: toSafeErrorMessage(error),
       checkedAt,
     };
+  } finally {
+    clearTimeout(timer);
   }
 }

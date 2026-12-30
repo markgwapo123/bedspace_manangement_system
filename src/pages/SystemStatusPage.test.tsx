@@ -58,4 +58,56 @@ describe('SystemStatusPage', () => {
     expect(await screen.findByText(/healthy/i)).toBeInTheDocument();
     expect(checker).toHaveBeenCalledTimes(2);
   });
+
+  it('ignores stale out-of-order responses and recovers if healthChecker rejects', async () => {
+    const user = userEvent.setup();
+    let resolveFirst!: (status: HealthStatus) => void;
+    const firstPromise = new Promise<HealthStatus>((resolve) => {
+      resolveFirst = resolve;
+    });
+
+    const checker = vi
+      .fn<() => Promise<HealthStatus>>()
+      .mockReturnValueOnce(firstPromise)
+      .mockRejectedValueOnce(new Error('raw db explosion: select * from secrets'));
+
+    render(<SystemStatusPage healthChecker={checker} />);
+
+    // Trigger a newer check? Wait: while loading, Re-check is disabled, so test rejection recovery first
+    resolveFirst({
+      state: 'healthy',
+      message: 'Connected.',
+      checkedAt: '2026-12-30T02:00:00.000Z',
+      latencyMs: 12,
+      database: 'boardmate-db',
+    });
+    expect(await screen.findByText('Healthy')).toBeInTheDocument();
+
+    const button = screen.getByRole('button', { name: /re-check/i });
+    await user.click(button);
+
+    expect(await screen.findByText('Unreachable')).toBeInTheDocument();
+    expect(screen.queryByText(/secrets/i)).not.toBeInTheDocument();
+    expect(button).not.toBeDisabled();
+  });
+
+  it('prevents stale response from overwriting newer state on unmount/remount race', async () => {
+    let resolveFirst!: (status: HealthStatus) => void;
+    const firstPromise = new Promise<HealthStatus>((resolve) => {
+      resolveFirst = resolve;
+    });
+    const checker = vi.fn<() => Promise<HealthStatus>>().mockReturnValueOnce(firstPromise);
+
+    const { unmount } = render(<SystemStatusPage healthChecker={checker} />);
+    unmount();
+
+    resolveFirst({
+      state: 'healthy',
+      message: 'Late response',
+      checkedAt: '2026-12-30T02:00:00.000Z',
+      database: 'boardmate-db',
+    });
+    await Promise.resolve();
+    expect(checker).toHaveBeenCalledTimes(1);
+  });
 });

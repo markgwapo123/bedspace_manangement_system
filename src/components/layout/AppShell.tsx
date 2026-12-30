@@ -6,7 +6,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 
 interface AppShellProps {
@@ -77,10 +77,23 @@ function PhaseBadge() {
 export function AppShell({ children }: AppShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { pathname } = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     setDrawerOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (drawerOpen) {
+      wasOpenRef.current = true;
+      closeButtonRef.current?.focus();
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [drawerOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -108,10 +121,12 @@ export function AppShell({ children }: AppShellProps) {
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-xs lg:hidden">
         <BrandMark />
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setDrawerOpen((prev) => !prev)}
           aria-label="Open navigation menu"
           aria-expanded={drawerOpen}
+          aria-controls="mobile-nav-drawer"
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
@@ -127,6 +142,7 @@ export function AppShell({ children }: AppShellProps) {
             onClick={() => setDrawerOpen(false)}
           />
           <div
+            id="mobile-nav-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
@@ -136,6 +152,7 @@ export function AppShell({ children }: AppShellProps) {
               <div className="flex items-center justify-between gap-2">
                 <BrandMark />
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"

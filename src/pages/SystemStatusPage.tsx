@@ -5,7 +5,8 @@ import {
   ShieldAlert,
   WifiOff,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { toSafeErrorMessage } from '../lib/errors';
 import {
   checkSystemHealth,
   type HealthState,
@@ -51,16 +52,36 @@ export function SystemStatusPage({
 }: SystemStatusPageProps) {
   const [status, setStatus] = useState<HealthStatus | null>(null);
   const [loading, setLoading] = useState(true);
+  const requestIdRef = useRef(0);
 
   const runCheck = useCallback(async () => {
+    const currentId = ++requestIdRef.current;
     setLoading(true);
-    const result = await healthChecker();
-    setStatus(result);
-    setLoading(false);
+    try {
+      const result = await healthChecker();
+      if (requestIdRef.current === currentId) {
+        setStatus(result);
+      }
+    } catch (error) {
+      if (requestIdRef.current === currentId) {
+        setStatus({
+          state: 'unreachable',
+          message: toSafeErrorMessage(error),
+          checkedAt: new Date().toISOString(),
+        });
+      }
+    } finally {
+      if (requestIdRef.current === currentId) {
+        setLoading(false);
+      }
+    }
   }, [healthChecker]);
 
   useEffect(() => {
     void runCheck();
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [runCheck]);
 
   const meta = status ? STATUS_META[status.state] : null;

@@ -31,13 +31,17 @@ describe('AppShell', () => {
 
     const openButton = screen.getByRole('button', { name: /open navigation menu/i });
     expect(openButton).toHaveAttribute('aria-expanded', 'false');
+    expect(openButton).toHaveAttribute('aria-controls', 'mobile-nav-drawer');
 
     await user.click(openButton);
     expect(openButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('dialog', { name: /navigation menu/i })).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: /navigation menu/i });
+    expect(dialog).toHaveAttribute('id', 'mobile-nav-drawer');
+    expect(screen.getByRole('button', { name: /close navigation menu/i })).toHaveFocus();
 
     await user.keyboard('{Escape}');
     expect(openButton).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByRole('dialog', { name: /navigation menu/i })).not.toBeInTheDocument();
+    expect(openButton).toHaveFocus();
   });
 });

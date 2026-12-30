@@ -13,8 +13,8 @@ coverage/
 
 # Environment & secrets (NEVER commit real keys)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 supabase/.temp/
 supabase/.branches/
 
