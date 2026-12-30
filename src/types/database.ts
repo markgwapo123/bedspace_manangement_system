@@ -82,25 +82,8 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: {
-          id?: string;
-          user_id: string;
-          business_name: string;
-          contact_email?: string | null;
-          contact_phone?: string | null;
-          address?: string | null;
-          timezone?: string;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          business_name?: string;
-          contact_email?: string | null;
-          contact_phone?: string | null;
-          address?: string | null;
-          timezone?: string;
-          updated_at?: string;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       subscriptions: {
@@ -121,37 +104,8 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: {
-          id?: string;
-          landlord_id: string;
-          plan_name?: string;
-          status?: SubscriptionStatus;
-          trial_starts_at: string;
-          trial_ends_at: string;
-          current_period_starts_at?: string | null;
-          current_period_ends_at?: string | null;
-          activated_by?: string | null;
-          activated_at?: string | null;
-          expired_at?: string | null;
-          disabled_at?: string | null;
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          plan_name?: string;
-          status?: SubscriptionStatus;
-          trial_starts_at?: string;
-          trial_ends_at?: string;
-          current_period_starts_at?: string | null;
-          current_period_ends_at?: string | null;
-          activated_by?: string | null;
-          activated_at?: string | null;
-          expired_at?: string | null;
-          disabled_at?: string | null;
-          notes?: string | null;
-          updated_at?: string;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       properties: {
@@ -437,27 +391,8 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: {
-          id?: string;
-          title: string;
-          body: string;
-          target_role?: UserRole | null;
-          is_published?: boolean;
-          published_at?: string | null;
-          expires_at?: string | null;
-          created_by: string;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          title?: string;
-          body?: string;
-          target_role?: UserRole | null;
-          is_published?: boolean;
-          published_at?: string | null;
-          expires_at?: string | null;
-          updated_at?: string;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       platform_transactions: {
@@ -473,18 +408,7 @@ export type Database = {
           recorded_by: string;
           created_at: string;
         };
-        Insert: {
-          id?: string;
-          landlord_id: string;
-          subscription_id: string;
-          amount: number;
-          currency?: string;
-          transaction_type: PlatformTransactionType;
-          reference_number?: string | null;
-          notes?: string | null;
-          recorded_by: string;
-          created_at?: string;
-        };
+        Insert: Record<string, never>;
         Update: Record<string, never>;
         Relationships: [];
       };
@@ -860,6 +784,29 @@ export type Database = {
           p_start_date: string;
           p_end_date: string;
           p_property_id?: string | null;
+        };
+        Returns: Json;
+      };
+      admin_create_announcement: {
+        Args: {
+          p_title: string;
+          p_body: string;
+          p_target_role?: UserRole | null;
+          p_is_published?: boolean;
+          p_expires_at?: string | null;
+        };
+        Returns: Json;
+      };
+      admin_set_announcement_active: {
+        Args: {
+          p_announcement_id: string;
+          p_is_published: boolean;
+        };
+        Returns: Json;
+      };
+      admin_delete_announcement: {
+        Args: {
+          p_announcement_id: string;
         };
         Returns: Json;
       };

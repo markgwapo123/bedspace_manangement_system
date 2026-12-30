@@ -13,6 +13,7 @@ import {
   fetchAdminLandlords,
   setUserAccountStatus,
 } from '../../lib/admin';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { toSafeErrorMessage } from '../../lib/errors';
 import type {
   AdminLandlordRow,
@@ -81,7 +82,7 @@ export function AdminLandlordsPage({
   const [modalError, setModalError] = useState<string | null>(null);
   const [busyLandlordId, setBusyLandlordId] = useState<string | null>(null);
   const reqIdRef = useRef(0);
-  const monthsInputRef = useRef<HTMLInputElement>(null);
+  const activateModalRef = useRef<HTMLDivElement>(null);
 
   const isModalSubmitting =
     activatingRow !== null && busyLandlordId === activatingRow.landlordId;
@@ -110,17 +111,12 @@ export function AdminLandlordsPage({
     };
   }, [refresh]);
 
-  useEffect(() => {
-    if (!activatingRow) return;
-    monthsInputRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isModalSubmitting) {
-        setActivatingRow(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activatingRow, isModalSubmitting]);
+  useModalFocus(
+    activatingRow !== null,
+    activateModalRef,
+    () => setActivatingRow(null),
+    !isModalSubmitting,
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -454,9 +450,11 @@ export function AdminLandlordsPage({
             }}
           />
           <div
+            ref={activateModalRef}
             role="dialog"
             aria-modal="true"
             aria-label="Activate subscription"
+            tabIndex={-1}
             className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -473,7 +471,7 @@ export function AdminLandlordsPage({
                 disabled={isModalSubmitting}
                 onClick={() => setActivatingRow(null)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -501,7 +499,6 @@ export function AdminLandlordsPage({
                     Months (1–36)
                   </label>
                   <input
-                    ref={monthsInputRef}
                     id="sub-months"
                     type="number"
                     min={1}

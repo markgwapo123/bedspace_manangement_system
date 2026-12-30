@@ -15,6 +15,10 @@ describe('AppShell', () => {
     );
 
     expect(screen.getByRole('main')).toHaveTextContent('Overview Content');
+    expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
+    expect(
+      screen.getByRole('link', { name: /skip to main content/i }),
+    ).toHaveAttribute('href', '#main-content');
     expect(screen.getAllByRole('link', { name: /overview/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /system status/i }).length).toBeGreaterThan(0);
   });

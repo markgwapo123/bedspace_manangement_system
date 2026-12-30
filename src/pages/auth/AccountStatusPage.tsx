@@ -54,8 +54,10 @@ export function AccountStatusPage({
     }
   };
 
+  const Container = variant === 'subscription_expired' ? 'div' : 'main';
+
   return (
-    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
+    <Container className="flex min-h-[70vh] items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
           <ShieldAlert className="h-6 w-6" aria-hidden="true" />
@@ -87,6 +89,6 @@ export function AccountStatusPage({
           </button>
         </div>
       </div>
-    </div>
+    </Container>
   );
 }

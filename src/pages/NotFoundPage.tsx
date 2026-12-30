@@ -9,15 +9,14 @@ export function NotFoundPage() {
         Page not found
       </h1>
       <p className="mt-2 max-w-md text-sm text-slate-600">
-        The page you requested does not exist in this phase yet or the URL is
-        incorrect.
+        The page you requested could not be found or the link may be outdated.
       </p>
       <Link
         to="/"
         className="mt-6 inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to Overview</span>
+        <span>Back to Home</span>
       </Link>
     </div>
   );

@@ -21,6 +21,7 @@ import {
   type FormEvent,
 } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { toSafeErrorMessage } from '../../lib/errors';
 import { fetchLandlordProperties, fetchLandlordRooms } from '../../lib/properties';
 import {
@@ -198,8 +199,9 @@ export function LandlordTenantsPage({
   const [confirmRevokeId, setConfirmRevokeId] = useState<string | null>(null);
 
   const reqIdRef = useRef(0);
-  const nameInputRef = useRef<HTMLInputElement>(null);
-  const moveOutInputRef = useRef<HTMLInputElement>(null);
+  const tenantModalRef = useRef<HTMLDivElement>(null);
+  const moveOutModalRef = useRef<HTMLDivElement>(null);
+  const inviteModalRef = useRef<HTMLDivElement>(null);
   const activationUrlInputRef = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async () => {
@@ -228,20 +230,19 @@ export function LandlordTenantsPage({
     };
   }, [refresh]);
 
-  useEffect(() => {
-    if (!modalOpen && !moveOutTenant && !issuedInvite) return;
-    if (modalOpen) nameInputRef.current?.focus();
-    else if (moveOutTenant) moveOutInputRef.current?.focus();
-    else if (issuedInvite) activationUrlInputRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (modalOpen && !saving) setModalOpen(false);
-      else if (moveOutTenant && !movingOut) setMoveOutTenant(null);
-      else if (issuedInvite) setIssuedInvite(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modalOpen, moveOutTenant, issuedInvite, saving, movingOut]);
+  useModalFocus(modalOpen, tenantModalRef, () => setModalOpen(false), !saving);
+  useModalFocus(
+    moveOutTenant !== null,
+    moveOutModalRef,
+    () => setMoveOutTenant(null),
+    !movingOut,
+  );
+  useModalFocus(
+    issuedInvite !== null,
+    inviteModalRef,
+    () => setIssuedInvite(null),
+    true,
+  );
 
   const activeProperties = useMemo(
     () => properties.filter((p) => p.isActive),
@@ -903,9 +904,11 @@ export function LandlordTenantsPage({
             onClick={() => setIssuedInvite(null)}
           />
           <div
+            ref={inviteModalRef}
             role="dialog"
             aria-modal="true"
             aria-label="One-time activation link"
+            tabIndex={-1}
             className="relative z-10 w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -926,7 +929,7 @@ export function LandlordTenantsPage({
                 type="button"
                 onClick={() => setIssuedInvite(null)}
                 aria-label="Close activation link modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -1012,9 +1015,11 @@ export function LandlordTenantsPage({
             }}
           />
           <div
+            ref={tenantModalRef}
             role="dialog"
             aria-modal="true"
             aria-label={editingTenant ? 'Edit tenant' : 'Add tenant'}
+            tabIndex={-1}
             className="relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -1026,7 +1031,7 @@ export function LandlordTenantsPage({
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -1054,7 +1059,6 @@ export function LandlordTenantsPage({
                     Full Name
                   </label>
                   <input
-                    ref={nameInputRef}
                     id="tenant-full-name"
                     type="text"
                     required
@@ -1331,9 +1335,11 @@ export function LandlordTenantsPage({
             }}
           />
           <div
+            ref={moveOutModalRef}
             role="dialog"
             aria-modal="true"
             aria-label={`Move out ${moveOutTenant.fullName}`}
+            tabIndex={-1}
             className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -1345,7 +1351,7 @@ export function LandlordTenantsPage({
                 disabled={movingOut}
                 onClick={() => setMoveOutTenant(null)}
                 aria-label="Close move out modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -1378,7 +1384,6 @@ export function LandlordTenantsPage({
                   Move-out Date
                 </label>
                 <input
-                  ref={moveOutInputRef}
                   id="move-out-date"
                   type="date"
                   required

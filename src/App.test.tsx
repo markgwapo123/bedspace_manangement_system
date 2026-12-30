@@ -32,7 +32,7 @@ describe('AppRoutes', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the BoardMate Foundation overview at /overview', () => {
+  it('renders the BoardMate Platform overview at /overview', () => {
     render(
       <AuthContext.Provider value={makeAuth({ status: 'unconfigured' })}>
         <MemoryRouter initialEntries={['/overview']}>
@@ -42,9 +42,9 @@ describe('AppRoutes', () => {
     );
 
     expect(
-      screen.getByRole('heading', { name: /boardmate foundation/i }),
+      screen.getByRole('heading', { name: /boardmate platform/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Phase 01 · Foundation Ready')).toBeInTheDocument();
+    expect(screen.getByText('Production Architecture')).toBeInTheDocument();
   });
 
   it('renders the Landlord Registration page with free trial notice at /register', () => {
@@ -73,7 +73,7 @@ describe('AppRoutes', () => {
 
     expect(screen.getByText(/loading workspace/i)).toBeInTheDocument();
     expect(
-      screen.queryByRole('heading', { name: /boardmate foundation/i }),
+      screen.queryByRole('heading', { name: /boardmate platform/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -103,7 +103,7 @@ describe('AppRoutes', () => {
     expect(
       screen.getByRole('heading', { name: /page not found/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back to overview/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /back to home/i })).toHaveAttribute(
       'href',
       '/',
     );

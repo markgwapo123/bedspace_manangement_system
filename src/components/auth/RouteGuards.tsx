@@ -32,7 +32,7 @@ export function AuthErrorScreen() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
           <AlertTriangle className="h-6 w-6" aria-hidden="true" />
@@ -67,7 +67,7 @@ export function AuthErrorScreen() {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -81,7 +81,7 @@ export function CompleteOnboardingCard() {
 
   if (pendingSignupIntent === 'TENANT') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function CompleteOnboardingCard() {
             </button>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -129,7 +129,7 @@ export function CompleteOnboardingCard() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
         <h1 className="text-xl font-bold tracking-tight text-slate-900">
           Complete Landlord Setup
@@ -217,7 +217,7 @@ export function CompleteOnboardingCard() {
           </div>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -87,6 +87,7 @@ export function AdminAuditLogsPage() {
         />
         <input
           type="search"
+          aria-label="Filter audit logs"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter by action or entity…"

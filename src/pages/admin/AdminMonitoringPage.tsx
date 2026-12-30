@@ -112,6 +112,7 @@ export function AdminMonitoringPage({ resource }: AdminMonitoringPageProps) {
         />
         <input
           type="search"
+          aria-label={isProperties ? 'Search properties' : 'Search tenants'}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={isProperties ? 'Search properties…' : 'Search tenants…'}

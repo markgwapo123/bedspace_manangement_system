@@ -96,6 +96,8 @@ const REPORT_RANGE_PATTERNS = [
 const STORAGE_NOT_FOUND_PATTERNS = ['bucket not found', 'object not found'];
 const STORAGE_LIMIT_PATTERNS = ['maximum allowed size', 'payload too large', 'entity too large'];
 const STORAGE_MIME_PATTERNS = ['mime type', 'invalid_mime_type'];
+const ANNOUNCEMENT_NOT_FOUND_PATTERNS = ['announcement not found'];
+const ANNOUNCEMENT_EXPIRY_PATTERNS = ['announcement expiry must be in the future'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -266,6 +268,12 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (STORAGE_MIME_PATTERNS.some((p) => text.includes(p))) {
     return 'Receipt file format is not supported. Use JPEG, PNG, WebP, or PDF.';
+  }
+  if (ANNOUNCEMENT_NOT_FOUND_PATTERNS.some((p) => text.includes(p))) {
+    return 'The requested announcement could not be found.';
+  }
+  if (ANNOUNCEMENT_EXPIRY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Announcement expiry must be in the future.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

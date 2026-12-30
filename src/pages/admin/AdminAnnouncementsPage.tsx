@@ -60,7 +60,6 @@ export function AdminAnnouncementsPage() {
         body,
         targetRole: targetRole === 'ALL' ? null : targetRole,
         isPublished: publishNow,
-        createdBy: authContext.user.id,
       });
       if (res.error) {
         setError(res.error);
@@ -296,7 +295,7 @@ export function AdminAnnouncementsPage() {
                       disabled={busyRowId === row.id}
                       onClick={() => setConfirmDeleteId(row.id)}
                       aria-label={`Delete ${row.title}`}
-                      className="rounded-lg border border-rose-200 p-1.5 text-rose-600 hover:bg-rose-50 disabled:opacity-60"
+                      className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

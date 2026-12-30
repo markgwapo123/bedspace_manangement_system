@@ -17,6 +17,7 @@ import {
   type FormEvent,
 } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { toSafeErrorMessage } from '../../lib/errors';
 import {
   fetchLandlordProperties,
@@ -111,7 +112,8 @@ export function LandlordRoomsPage({
   const [modalError, setModalError] = useState<string | null>(null);
 
   const reqIdRef = useRef(0);
-  const roomNumInputRef = useRef<HTMLInputElement>(null);
+  const detailModalRef = useRef<HTMLDivElement>(null);
+  const roomModalRef = useRef<HTMLDivElement>(null);
 
   const refresh = useCallback(async () => {
     const id = ++reqIdRef.current;
@@ -138,17 +140,8 @@ export function LandlordRoomsPage({
     };
   }, [refresh]);
 
-  useEffect(() => {
-    if (!modalOpen && !detailRoom) return;
-    if (modalOpen) roomNumInputRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      if (modalOpen && !saving) setModalOpen(false);
-      else if (detailRoom) setDetailRoom(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modalOpen, detailRoom, saving]);
+  useModalFocus(detailRoom !== null, detailModalRef, () => setDetailRoom(null), true);
+  useModalFocus(modalOpen, roomModalRef, () => setModalOpen(false), !saving);
 
   const activeProperties = useMemo(
     () => properties.filter((p) => p.isActive),
@@ -508,9 +501,11 @@ export function LandlordRoomsPage({
             onClick={() => setDetailRoom(null)}
           />
           <div
+            ref={detailModalRef}
             role="dialog"
             aria-modal="true"
             aria-label={`Room ${detailRoom.roomNumber} details`}
+            tabIndex={-1}
             className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -527,7 +522,7 @@ export function LandlordRoomsPage({
                 type="button"
                 onClick={() => setDetailRoom(null)}
                 aria-label="Close room details"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -586,9 +581,11 @@ export function LandlordRoomsPage({
             }}
           />
           <div
+            ref={roomModalRef}
             role="dialog"
             aria-modal="true"
             aria-label={editingId ? 'Edit room' : 'Add room'}
+            tabIndex={-1}
             className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -600,7 +597,7 @@ export function LandlordRoomsPage({
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -652,7 +649,6 @@ export function LandlordRoomsPage({
                     Room Number / Name
                   </label>
                   <input
-                    ref={roomNumInputRef}
                     id="room-number"
                     type="text"
                     required

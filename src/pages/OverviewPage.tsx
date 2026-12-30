@@ -46,19 +46,16 @@ const SECURITY_PILLARS = [
   },
 ] as const;
 
-const ROADMAP = [
-  { phase: '01', name: 'Foundation', status: 'Active' },
-  { phase: '02', name: 'Database Schema & RLS', status: 'Next' },
-  { phase: '03', name: 'Auth & Role Guards', status: 'Planned' },
-  { phase: '04', name: 'Super Admin Portal', status: 'Planned' },
-  { phase: '05', name: 'Landlord Onboarding & Trial', status: 'Planned' },
-  { phase: '06', name: 'Properties & Rooms', status: 'Planned' },
-  { phase: '07', name: 'Tenant Invitations', status: 'Planned' },
-  { phase: '08', name: 'Billing & Allocations', status: 'Planned' },
-  { phase: '09', name: 'Tenant Portal', status: 'Planned' },
-  { phase: '10', name: 'Rent Alert Engine', status: 'Planned' },
-  { phase: '11', name: 'Expenses & Reports', status: 'Planned' },
-  { phase: '12', name: 'Hardening & Release', status: 'Planned' },
+const CAPABILITIES = [
+  { area: 'Governance', name: 'Super Admin Portal', status: 'Live' },
+  { area: 'Subscriptions', name: '30-Day Trial & Manual Activation', status: 'Live' },
+  { area: 'Inventory', name: 'Properties & Derived Room Occupancy', status: 'Live' },
+  { area: 'Onboarding', name: 'Hashed One-Time Tenant Invitations', status: 'Live' },
+  { area: 'Billing', name: 'Monthly Rent Bills & Auto-FIFO Payments', status: 'Live' },
+  { area: 'Tenant Portal', name: 'Read-Only Fallback & Self-Service', status: 'Live' },
+  { area: 'Automation', name: 'Automated Rent Alerts & Reminders', status: 'Live' },
+  { area: 'Accounting', name: 'Operating Expenses & Private Receipts', status: 'Live' },
+  { area: 'Analytics', name: 'Operational Reports & Safe CSV Export', status: 'Live' },
 ] as const;
 
 export function OverviewPage() {
@@ -68,25 +65,32 @@ export function OverviewPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <span className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-600/15">
-              Phase 01 · Foundation Ready
+              Production Architecture
             </span>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              BoardMate Foundation
+              BoardMate Platform
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
               Multi-tenant boarding house management built on React, Vite,
-              TypeScript, PostgreSQL, and Supabase—engineered from day one for
-              strict tenant isolation, responsive usability, and clean financial
-              integrity.
+              TypeScript, PostgreSQL, and Supabase—engineered for strict tenant
+              isolation, responsive usability, and ACID financial integrity.
             </p>
           </div>
-          <Link
-            to="/status"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
-          >
-            <span>Check System Status</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/login"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            >
+              <span>Sign in</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/status"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+            >
+              <span>System Status</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -148,50 +152,32 @@ export function OverviewPage() {
         </div>
       </section>
 
-      <section aria-labelledby="roadmap-heading" className="space-y-4">
+      <section aria-labelledby="capabilities-heading" className="space-y-4">
         <h2
-          id="roadmap-heading"
+          id="capabilities-heading"
           className="text-lg font-semibold tracking-tight text-slate-900"
         >
-          Phased Implementation Roadmap
+          Platform Capabilities
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {ROADMAP.map((item) => {
-            const isCurrent = item.status === 'Active';
-            const isNext = item.status === 'Next';
-            return (
-              <div
-                key={item.phase}
-                className={[
-                  'flex items-center justify-between gap-3 rounded-xl border px-4 py-3',
-                  isCurrent
-                    ? 'border-teal-600/30 bg-teal-50/70'
-                    : 'border-slate-200 bg-white',
-                ].join(' ')}
-              >
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-slate-500">
-                    Phase {item.phase}
-                  </p>
-                  <p className="truncate text-sm font-semibold text-slate-900">
-                    {item.name}
-                  </p>
-                </div>
-                <span
-                  className={[
-                    'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium',
-                    isCurrent
-                      ? 'bg-teal-600 text-white'
-                      : isNext
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-600',
-                  ].join(' ')}
-                >
-                  {item.status}
-                </span>
+          {CAPABILITIES.map((item) => (
+            <div
+              key={item.name}
+              className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+            >
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-slate-500">
+                  {item.area}
+                </p>
+                <p className="truncate text-sm font-semibold text-slate-900">
+                  {item.name}
+                </p>
               </div>
-            );
-          })}
+              <span className="shrink-0 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-700 ring-1 ring-teal-600/15">
+                {item.status}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
     </div>

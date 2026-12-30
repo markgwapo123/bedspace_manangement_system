@@ -426,7 +426,6 @@ export async function createAdminAnnouncement(input: {
   readonly targetRole: UserRole | null;
   readonly isPublished: boolean;
   readonly expiresAt?: string;
-  readonly createdBy: string;
 }): Promise<{ error: string | null }> {
   const validationError = validateAnnouncementInput(input);
   if (validationError) return { error: validationError };
@@ -435,14 +434,12 @@ export async function createAdminAnnouncement(input: {
   if (!client) return { error: 'Supabase is not configured.' };
 
   try {
-    const { error } = await client.from('announcements').insert({
-      title: input.title.trim(),
-      body: input.body.trim(),
-      target_role: input.targetRole,
-      is_published: input.isPublished,
-      published_at: input.isPublished ? new Date().toISOString() : null,
-      expires_at: input.expiresAt ? new Date(input.expiresAt).toISOString() : null,
-      created_by: input.createdBy,
+    const { error } = await client.rpc('admin_create_announcement', {
+      p_title: input.title.trim(),
+      p_body: input.body.trim(),
+      p_target_role: input.targetRole,
+      p_is_published: input.isPublished,
+      p_expires_at: input.expiresAt ? new Date(input.expiresAt).toISOString() : null,
     });
     return { error: error ? toSafeErrorMessage(error) : null };
   } catch (error) {
@@ -458,13 +455,10 @@ export async function toggleAnnouncementPublish(
   if (!client) return { error: 'Supabase is not configured.' };
 
   try {
-    const { error } = await client
-      .from('announcements')
-      .update({
-        is_published: publish,
-        published_at: publish ? new Date().toISOString() : null,
-      })
-      .eq('id', id);
+    const { error } = await client.rpc('admin_set_announcement_active', {
+      p_announcement_id: id,
+      p_is_published: publish,
+    });
     return { error: error ? toSafeErrorMessage(error) : null };
   } catch (error) {
     return { error: toSafeErrorMessage(error) };
@@ -478,7 +472,9 @@ export async function deleteAdminAnnouncement(
   if (!client) return { error: 'Supabase is not configured.' };
 
   try {
-    const { error } = await client.from('announcements').delete().eq('id', id);
+    const { error } = await client.rpc('admin_delete_announcement', {
+      p_announcement_id: id,
+    });
     return { error: error ? toSafeErrorMessage(error) : null };
   } catch (error) {
     return { error: toSafeErrorMessage(error) };

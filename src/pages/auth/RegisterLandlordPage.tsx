@@ -45,7 +45,7 @@ export function RegisterLandlordPage() {
 
   if (emailPending) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
@@ -65,12 +65,12 @@ export function RegisterLandlordPage() {
             Go to Sign in
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-10 sm:px-6">
+    <main className="flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-10 sm:px-6">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
@@ -259,6 +259,6 @@ export function RegisterLandlordPage() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

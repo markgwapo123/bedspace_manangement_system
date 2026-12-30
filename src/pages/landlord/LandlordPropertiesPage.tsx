@@ -17,6 +17,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { toSafeErrorMessage } from '../../lib/errors';
 import { COMMON_TIMEZONES } from '../../lib/landlord';
 import {
@@ -64,7 +65,7 @@ export function LandlordPropertiesPage({
   const [modalError, setModalError] = useState<string | null>(null);
 
   const reqIdRef = useRef(0);
-  const nameInputRef = useRef<HTMLInputElement>(null);
+  const propertyModalRef = useRef<HTMLDivElement>(null);
 
   const refresh = useCallback(async () => {
     const id = ++reqIdRef.current;
@@ -90,15 +91,7 @@ export function LandlordPropertiesPage({
     };
   }, [refresh]);
 
-  useEffect(() => {
-    if (!modalOpen) return;
-    nameInputRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !saving) setModalOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modalOpen, saving]);
+  useModalFocus(modalOpen, propertyModalRef, () => setModalOpen(false), !saving);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -395,9 +388,11 @@ export function LandlordPropertiesPage({
             }}
           />
           <div
+            ref={propertyModalRef}
             role="dialog"
             aria-modal="true"
             aria-label={editingId ? 'Edit property' : 'Add property'}
+            tabIndex={-1}
             className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
           >
             <div className="flex items-start justify-between gap-2">
@@ -409,7 +404,7 @@ export function LandlordPropertiesPage({
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -436,7 +431,6 @@ export function LandlordPropertiesPage({
                   Property Name
                 </label>
                 <input
-                  ref={nameInputRef}
                   id="prop-name"
                   type="text"
                   required

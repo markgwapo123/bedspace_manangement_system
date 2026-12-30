@@ -23,6 +23,7 @@ import {
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import type { UserRole } from '../../types/database';
 
 interface NavItem {
@@ -133,9 +134,7 @@ export function RoleShell({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const { pathname } = useLocation();
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const wasOpenRef = useRef(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   const navItems = ROLE_NAV[role];
   const roleLabel = ROLE_LABELS[role];
@@ -148,24 +147,7 @@ export function RoleShell({
     setDrawerOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    if (drawerOpen) {
-      wasOpenRef.current = true;
-      closeButtonRef.current?.focus();
-    } else if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      menuButtonRef.current?.focus();
-    }
-  }, [drawerOpen]);
-
-  useEffect(() => {
-    if (!drawerOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawerOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [drawerOpen]);
+  useModalFocus(drawerOpen, drawerRef, () => setDrawerOpen(false), true);
 
   const handleSignOut = async () => {
     setSigningOut(true);
@@ -216,6 +198,13 @@ export function RoleShell({
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 lg:flex-row">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-teal-600"
+      >
+        Skip to main content
+      </a>
+
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-200 lg:bg-white lg:p-5">
         <div className="space-y-6 overflow-y-auto">
@@ -229,7 +218,6 @@ export function RoleShell({
       <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-xs lg:hidden">
         <BrandHeader subtitle={subtitle} />
         <button
-          ref={menuButtonRef}
           type="button"
           onClick={() => setDrawerOpen((prev) => !prev)}
           aria-label="Open navigation menu"
@@ -250,21 +238,22 @@ export function RoleShell({
             onClick={() => setDrawerOpen(false)}
           />
           <div
+            ref={drawerRef}
             id="role-nav-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Portal navigation menu"
+            tabIndex={-1}
             className="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col justify-between bg-white p-5 shadow-xl"
           >
             <div className="space-y-6 overflow-y-auto">
               <div className="flex items-center justify-between gap-2">
                 <BrandHeader subtitle={subtitle} />
                 <button
-                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
                 >
                   <X className="h-5 w-5" aria-hidden={true} />
                 </button>
@@ -277,7 +266,7 @@ export function RoleShell({
       )}
 
       {/* Main content */}
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main id="main-content" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="mx-auto w-full max-w-5xl space-y-6">
           {showTenantInactiveLandlordNotice && (
             <div
