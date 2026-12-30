@@ -676,6 +676,43 @@ export type Database = {
         };
         Returns: Json;
       };
+      landlord_list_properties: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      landlord_save_property: {
+        Args: {
+          p_id?: string | null;
+          p_name: string;
+          p_address: string;
+          p_description?: string | null;
+          p_contact_phone?: string | null;
+          p_contact_email?: string | null;
+          p_timezone?: string;
+          p_is_active?: boolean;
+        };
+        Returns: Json;
+      };
+      landlord_list_rooms: {
+        Args: {
+          p_property_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_save_room: {
+        Args: {
+          p_id?: string | null;
+          p_property_id: string;
+          p_room_number: string;
+          p_room_type: string;
+          p_capacity: number;
+          p_monthly_rate: number;
+          p_description?: string | null;
+          p_is_under_maintenance?: boolean;
+          p_is_active?: boolean;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       user_role: UserRole;

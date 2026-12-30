@@ -22,6 +22,8 @@ import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
 import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
+import { LandlordPropertiesPage } from './pages/landlord/LandlordPropertiesPage';
+import { LandlordRoomsPage } from './pages/landlord/LandlordRoomsPage';
 import { LandlordSettingsPage } from './pages/landlord/LandlordSettingsPage';
 import { LandlordSubscriptionPage } from './pages/landlord/LandlordSubscriptionPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -155,26 +157,8 @@ export function AppRoutes() {
         <Route path="subscription" element={<LandlordSubscriptionPage />} />
         <Route element={<LandlordManagedGuard />}>
           <Route index element={<LandlordDashboardPage />} />
-          <Route
-            path="properties"
-            element={
-              <PortalPlaceholderPage
-                title="Properties"
-                description="Add and manage boarding house properties, contact details, and summaries."
-                upcomingPhase="Phase 06"
-              />
-            }
-          />
-          <Route
-            path="rooms"
-            element={
-              <PortalPlaceholderPage
-                title="Rooms"
-                description="Manage rooms, rates, capacity, maintenance status, and derived occupancy."
-                upcomingPhase="Phase 06"
-              />
-            }
-          />
+          <Route path="properties" element={<LandlordPropertiesPage />} />
+          <Route path="rooms" element={<LandlordRoomsPage />} />
           <Route
             path="tenants"
             element={

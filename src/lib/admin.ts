@@ -41,7 +41,7 @@ export function validateSubscriptionActivation(
   if (input.amount > 9_999_999_999.99) {
     return 'Amount exceeds maximum allowed value.';
   }
-  if (Math.round(input.amount * 100) !== input.amount * 100) {
+  if (Number(input.amount.toFixed(2)) !== input.amount) {
     return 'Amount may have at most 2 decimal places.';
   }
   const plan = input.planName.trim();

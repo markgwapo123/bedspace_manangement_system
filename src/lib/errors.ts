@@ -23,6 +23,21 @@ const RATE_LIMIT_PATTERNS = ['rate limit', 'too many requests', 'over_email_send
 const SAME_PASSWORD_PATTERNS = ['same_password', 'different from the old password', 'should be different'];
 const WEAK_PASSWORD_PATTERNS = ['weak_password', 'password is too weak'];
 const REAUTH_PATTERNS = ['reauthentication_needed', 'reauthentication required'];
+const DUPLICATE_ROOM_PATTERNS = [
+  'rooms_property_room_number_uniq',
+  'rooms_property_room_number_lower_uidx',
+];
+const ACTIVE_TENANTS_BLOCK_PATTERNS = [
+  'cannot deactivate a property that has active tenants',
+  'while it has active tenants',
+  'lower than current active tenant count',
+];
+const INACTIVE_PROPERTY_BLOCK_PATTERNS = [
+  'cannot add a room to an inactive property',
+  'cannot activate a room in an inactive property',
+];
+const INVALID_TIMEZONE_PATTERNS = ['invalid iana timezone'];
+const SUBSCRIPTION_REQUIRED_PATTERNS = ['active landlord subscription required'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -73,6 +88,21 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (REAUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Please sign in again before changing your password.';
+  }
+  if (DUPLICATE_ROOM_PATTERNS.some((p) => text.includes(p))) {
+    return 'A room with that room number already exists in this property.';
+  }
+  if (ACTIVE_TENANTS_BLOCK_PATTERNS.some((p) => text.includes(p))) {
+    return 'Action blocked because active tenants are currently assigned. Reassign or move out active tenants first.';
+  }
+  if (INACTIVE_PROPERTY_BLOCK_PATTERNS.some((p) => text.includes(p))) {
+    return 'Reactivate the parent property before adding or activating rooms in it.';
+  }
+  if (INVALID_TIMEZONE_PATTERNS.some((p) => text.includes(p))) {
+    return 'Selected timezone is not supported. Choose a valid IANA timezone.';
+  }
+  if (SUBSCRIPTION_REQUIRED_PATTERNS.some((p) => text.includes(p))) {
+    return 'An active landlord subscription is required to perform this action.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';
