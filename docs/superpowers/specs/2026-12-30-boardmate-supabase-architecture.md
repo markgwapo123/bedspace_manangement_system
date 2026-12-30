@@ -1,7 +1,7 @@
 # BoardMate System Architecture v2.0 (React + Vite + PostgreSQL + Supabase)
 
 **Date:** 2026-12-30
-**Status:** Approved baseline (supersedes v1.0 Angular + Express + MongoDB PDF blueprint)
+**Status:** Approved baseline (supersedes v1.0 Angular + Express + MongoDB PDF blueprint; aligned with `BoardMate_Landlord_and_Tenant_System_Flow.pdf`)
 
 ## 1. Intent & Why
 

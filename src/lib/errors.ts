@@ -11,10 +11,15 @@ const AUTH_PATTERNS = [
   'jwt',
   'unauthorized',
   'invalid login',
+  'invalid credentials',
   'pgrst301',
   'pgrst302',
   'pgrst303',
 ];
+
+const EMAIL_UNCONFIRMED_PATTERNS = ['email not confirmed'];
+const USER_EXISTS_PATTERNS = ['user already registered', 'already been registered'];
+const RATE_LIMIT_PATTERNS = ['rate limit', 'too many requests', 'over_email_send_rate_limit'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -47,6 +52,15 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (NETWORK_PATTERNS.some((p) => text.includes(p))) {
     return 'Unable to reach the server. Please check your connection and try again.';
+  }
+  if (EMAIL_UNCONFIRMED_PATTERNS.some((p) => text.includes(p))) {
+    return 'Please verify your email address before signing in.';
+  }
+  if (USER_EXISTS_PATTERNS.some((p) => text.includes(p))) {
+    return 'An account with this email already exists. Try signing in instead.';
+  }
+  if (RATE_LIMIT_PATTERNS.some((p) => text.includes(p))) {
+    return 'Too many attempts. Please wait a moment and try again.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

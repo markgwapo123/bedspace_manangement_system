@@ -161,6 +161,9 @@ export type Database = {
           name: string;
           address: string;
           description: string | null;
+          contact_phone: string | null;
+          contact_email: string | null;
+          image_urls: string[];
           timezone: string;
           is_active: boolean;
           created_at: string;
@@ -172,6 +175,9 @@ export type Database = {
           name: string;
           address: string;
           description?: string | null;
+          contact_phone?: string | null;
+          contact_email?: string | null;
+          image_urls?: string[];
           timezone?: string;
           is_active?: boolean;
           created_at?: string;
@@ -181,6 +187,9 @@ export type Database = {
           name?: string;
           address?: string;
           description?: string | null;
+          contact_phone?: string | null;
+          contact_email?: string | null;
+          image_urls?: string[];
           timezone?: string;
           is_active?: boolean;
           updated_at?: string;
@@ -196,6 +205,8 @@ export type Database = {
           room_type: string;
           capacity: number;
           monthly_rate: number;
+          description: string | null;
+          is_under_maintenance: boolean;
           is_active: boolean;
           created_at: string;
           updated_at: string;
@@ -208,6 +219,8 @@ export type Database = {
           room_type: string;
           capacity: number;
           monthly_rate: number;
+          description?: string | null;
+          is_under_maintenance?: boolean;
           is_active?: boolean;
           created_at?: string;
           updated_at?: string;
@@ -217,6 +230,8 @@ export type Database = {
           room_type?: string;
           capacity?: number;
           monthly_rate?: number;
+          description?: string | null;
+          is_under_maintenance?: boolean;
           is_active?: boolean;
           updated_at?: string;
         };
@@ -232,10 +247,12 @@ export type Database = {
           full_name: string;
           email: string;
           phone: string | null;
+          address: string | null;
           emergency_contact: string | null;
           status: TenantStatus;
           move_in_date: string;
           move_out_date: string | null;
+          rent_due_day: number | null;
           monthly_rent: number;
           security_deposit: number;
           created_at: string;
@@ -250,10 +267,12 @@ export type Database = {
           full_name: string;
           email: string;
           phone?: string | null;
+          address?: string | null;
           emergency_contact?: string | null;
           status?: TenantStatus;
           move_in_date: string;
           move_out_date?: string | null;
+          rent_due_day?: number | null;
           monthly_rent: number;
           security_deposit?: number;
           created_at?: string;
@@ -265,10 +284,12 @@ export type Database = {
           full_name?: string;
           email?: string;
           phone?: string | null;
+          address?: string | null;
           emergency_contact?: string | null;
           status?: TenantStatus;
           move_in_date?: string;
           move_out_date?: string | null;
+          rent_due_day?: number | null;
           monthly_rent?: number;
           security_deposit?: number;
           updated_at?: string;
@@ -316,6 +337,8 @@ export type Database = {
           billing_period_start: string;
           billing_period_end: string;
           due_date: string;
+          base_rent: number | null;
+          adjustments: number;
           amount_due: number;
           amount_paid: number;
           balance: number;
@@ -333,6 +356,8 @@ export type Database = {
           billing_period_start: string;
           billing_period_end: string;
           due_date: string;
+          base_rent?: number | null;
+          adjustments?: number;
           amount_due: number;
           status?: 'UNPAID' | 'OVERDUE';
           notes?: string | null;
@@ -341,6 +366,9 @@ export type Database = {
         };
         Update: {
           due_date?: string;
+          base_rent?: number | null;
+          adjustments?: number;
+          amount_due?: number;
           status?: 'UNPAID' | 'OVERDUE' | 'VOID';
           notes?: string | null;
           updated_at?: string;
@@ -389,6 +417,7 @@ export type Database = {
           description: string;
           amount: number;
           expense_date: string;
+          receipt_path: string | null;
           recorded_by: string;
           is_void: boolean;
           created_at: string;
@@ -402,6 +431,7 @@ export type Database = {
           description: string;
           amount: number;
           expense_date: string;
+          receipt_path?: string | null;
           recorded_by: string;
           is_void?: boolean;
           created_at?: string;
@@ -413,6 +443,7 @@ export type Database = {
           description?: string;
           amount?: number;
           expense_date?: string;
+          receipt_path?: string | null;
           is_void?: boolean;
           updated_at?: string;
         };
@@ -579,6 +610,23 @@ export type Database = {
       current_tenant_landlord_has_active_subscription: {
         Args: Record<string, never>;
         Returns: boolean;
+      };
+      get_my_auth_context: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      register_landlord_profile: {
+        Args: {
+          p_full_name: string;
+          p_business_name: string;
+          p_phone?: string | null;
+          p_timezone?: string;
+        };
+        Returns: Json;
+      };
+      touch_last_login: {
+        Args: Record<string, never>;
+        Returns: undefined;
       };
     };
     Enums: {
