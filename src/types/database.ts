@@ -713,6 +713,76 @@ export type Database = {
         };
         Returns: Json;
       };
+      landlord_list_tenants: {
+        Args: {
+          p_property_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_create_tenant_with_invite: {
+        Args: {
+          p_property_id: string;
+          p_room_id: string;
+          p_full_name: string;
+          p_email: string;
+          p_move_in_date: string;
+          p_monthly_rent: number;
+          p_security_deposit?: number;
+          p_rent_due_day?: number | null;
+          p_phone?: string | null;
+          p_address?: string | null;
+          p_emergency_contact?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_update_tenant: {
+        Args: {
+          p_tenant_id: string;
+          p_property_id: string;
+          p_room_id: string;
+          p_full_name: string;
+          p_move_in_date: string;
+          p_monthly_rent: number;
+          p_security_deposit?: number;
+          p_rent_due_day?: number | null;
+          p_phone?: string | null;
+          p_address?: string | null;
+          p_emergency_contact?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_move_out_tenant: {
+        Args: {
+          p_tenant_id: string;
+          p_move_out_date?: string | null;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_reissue_invitation: {
+        Args: {
+          p_tenant_id: string;
+        };
+        Returns: Json;
+      };
+      landlord_revoke_invitation: {
+        Args: {
+          p_invitation_id: string;
+        };
+        Returns: Json;
+      };
+      preview_tenant_invitation: {
+        Args: {
+          p_token: string;
+        };
+        Returns: Json;
+      };
+      accept_tenant_invitation: {
+        Args: {
+          p_token: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       user_role: UserRole;

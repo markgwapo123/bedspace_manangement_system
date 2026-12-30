@@ -19,6 +19,7 @@ import { AdminMonitoringPage } from './pages/admin/AdminMonitoringPage';
 import { AdminReportsPage } from './pages/admin/AdminReportsPage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
+import { ActivateTenantPage } from './pages/auth/ActivateTenantPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
 import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
@@ -26,6 +27,7 @@ import { LandlordPropertiesPage } from './pages/landlord/LandlordPropertiesPage'
 import { LandlordRoomsPage } from './pages/landlord/LandlordRoomsPage';
 import { LandlordSettingsPage } from './pages/landlord/LandlordSettingsPage';
 import { LandlordSubscriptionPage } from './pages/landlord/LandlordSubscriptionPage';
+import { LandlordTenantsPage } from './pages/landlord/LandlordTenantsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PortalPlaceholderPage } from './pages/portal/PortalPlaceholderPage';
@@ -124,6 +126,7 @@ export function AppRoutes() {
           </GuestOnlyRoute>
         }
       />
+      <Route path="/activate" element={<ActivateTenantPage />} />
 
       {/* Super Admin Portal */}
       <Route path="/admin" element={<AdminLayout />}>
@@ -159,16 +162,7 @@ export function AppRoutes() {
           <Route index element={<LandlordDashboardPage />} />
           <Route path="properties" element={<LandlordPropertiesPage />} />
           <Route path="rooms" element={<LandlordRoomsPage />} />
-          <Route
-            path="tenants"
-            element={
-              <PortalPlaceholderPage
-                title="Tenants"
-                description="Create tenant records, assign rooms, and send one-time activation invitations."
-                upcomingPhase="Phase 07"
-              />
-            }
-          />
+          <Route path="tenants" element={<LandlordTenantsPage />} />
           <Route
             path="billing"
             element={

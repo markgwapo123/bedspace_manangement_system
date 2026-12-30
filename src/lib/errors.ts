@@ -38,6 +38,23 @@ const INACTIVE_PROPERTY_BLOCK_PATTERNS = [
 ];
 const INVALID_TIMEZONE_PATTERNS = ['invalid iana timezone'];
 const SUBSCRIPTION_REQUIRED_PATTERNS = ['active landlord subscription required'];
+const DUPLICATE_TENANT_EMAIL_PATTERNS = ['tenants_landlord_active_email_uidx'];
+const ROOM_FULL_PATTERNS = ['room is at full capacity', 'target room is at full capacity', 'assigned room is at full capacity'];
+const ROOM_UNAVAILABLE_PATTERNS = [
+  'selected room is unavailable or under maintenance',
+  'assigned room is currently unavailable',
+];
+const PROPERTY_UNAVAILABLE_PATTERNS = ['selected property is not available'];
+const MOVE_OUT_DATE_PATTERNS = ['move-out date cannot be earlier than move-in date'];
+const MOVED_OUT_EDIT_PATTERNS = ['cannot edit a moved-out tenant record'];
+const INVITE_REISSUE_PENDING_PATTERNS = ['invitations can only be reissued for pending tenants'];
+const INVITE_EMAIL_VERIFY_PATTERNS = ['email address must be verified before accepting this invitation'];
+const INVITE_STATE_CHANGED_PATTERNS = ['invitation state changed'];
+const LANDLORD_INACTIVE_PATTERNS = ['landlord subscription is currently inactive'];
+const ACCOUNT_INACTIVE_PATTERNS = ['account is not active'];
+const INVITE_INVALID_PATTERNS = ['invalid or expired invitation token', 'invitation is no longer valid'];
+const INVITE_EMAIL_MISMATCH_PATTERNS = ['signed-in email does not match this invitation'];
+const NON_TENANT_ROLE_PATTERNS = ['belongs to a non-tenant role', 'already has an active tenancy'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -103,6 +120,48 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (SUBSCRIPTION_REQUIRED_PATTERNS.some((p) => text.includes(p))) {
     return 'An active landlord subscription is required to perform this action.';
+  }
+  if (DUPLICATE_TENANT_EMAIL_PATTERNS.some((p) => text.includes(p))) {
+    return 'An active or pending tenant with this email already exists in your portfolio.';
+  }
+  if (ROOM_FULL_PATTERNS.some((p) => text.includes(p))) {
+    return 'The selected room is already at full capacity.';
+  }
+  if (ROOM_UNAVAILABLE_PATTERNS.some((p) => text.includes(p))) {
+    return 'The selected room is unavailable or currently under maintenance.';
+  }
+  if (PROPERTY_UNAVAILABLE_PATTERNS.some((p) => text.includes(p))) {
+    return 'The selected property is currently inactive or unavailable.';
+  }
+  if (MOVE_OUT_DATE_PATTERNS.some((p) => text.includes(p))) {
+    return 'Move-out date cannot be earlier than the move-in date.';
+  }
+  if (MOVED_OUT_EDIT_PATTERNS.some((p) => text.includes(p))) {
+    return 'Moved-out tenant records are read-only and cannot be edited.';
+  }
+  if (INVITE_REISSUE_PENDING_PATTERNS.some((p) => text.includes(p))) {
+    return 'Invitations can only be reissued for tenants who have not activated yet.';
+  }
+  if (INVITE_EMAIL_VERIFY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Please verify your email address before accepting this invitation.';
+  }
+  if (INVITE_STATE_CHANGED_PATTERNS.some((p) => text.includes(p))) {
+    return 'This invitation was just updated. Please try again.';
+  }
+  if (LANDLORD_INACTIVE_PATTERNS.some((p) => text.includes(p))) {
+    return 'This boarding house account is currently inactive. Please contact your landlord.';
+  }
+  if (ACCOUNT_INACTIVE_PATTERNS.some((p) => text.includes(p))) {
+    return 'Your account is currently suspended or disabled.';
+  }
+  if (INVITE_INVALID_PATTERNS.some((p) => text.includes(p))) {
+    return 'This invitation link is invalid, expired, or has already been used.';
+  }
+  if (INVITE_EMAIL_MISMATCH_PATTERNS.some((p) => text.includes(p))) {
+    return 'Please sign in with the exact email address that received this invitation.';
+  }
+  if (NON_TENANT_ROLE_PATTERNS.some((p) => text.includes(p))) {
+    return 'This account cannot accept this tenant invitation.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

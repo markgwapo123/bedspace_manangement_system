@@ -54,6 +54,7 @@ export interface RoomSummaryRow {
   readonly isUnderMaintenance: boolean;
   readonly isActive: boolean;
   readonly activeTenantCount: number;
+  readonly pendingInviteCount?: number;
   readonly roomStatus: RoomStatus;
   readonly paidBills: number;
   readonly partialBills: number;

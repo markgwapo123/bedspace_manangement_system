@@ -34,6 +34,7 @@ export interface AuthContextValue {
   readonly status: AuthStatus;
   readonly authContext: AuthContextData | null;
   readonly authError?: string | null;
+  readonly pendingSignupIntent?: 'LANDLORD' | 'TENANT' | null;
   readonly signIn: (
     email: string,
     password: string,
@@ -57,6 +58,9 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [authContext, setAuthContext] = useState<AuthContextData | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [pendingSignupIntent, setPendingSignupIntent] = useState<
+    'LANDLORD' | 'TENANT' | null
+  >(null);
   const requestIdRef = useRef(0);
   const authContextRef = useRef<AuthContextData | null>(null);
 
@@ -64,6 +68,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
     authContextRef.current = ctx;
     setAuthContext(ctx);
     setAuthError(null);
+    setPendingSignupIntent(null);
     setStatus('authenticated');
   }, []);
 
@@ -76,6 +81,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
           authContextRef.current = null;
           setAuthContext(null);
           setAuthError(null);
+          setPendingSignupIntent(null);
           setStatus('unauthenticated');
         }
         return;
@@ -130,6 +136,13 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
       authContextRef.current = null;
       setAuthContext(null);
       setAuthError(null);
+      setPendingSignupIntent(
+        meta?.signup_intent === 'TENANT'
+          ? 'TENANT'
+          : meta?.signup_intent === 'LANDLORD'
+            ? 'LANDLORD'
+            : null,
+      );
       setStatus('needs_onboarding');
     },
     [commitAuthenticated],
@@ -206,6 +219,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
     authContextRef.current = null;
     setAuthContext(null);
     setAuthError(null);
+    setPendingSignupIntent(null);
     setStatus('unauthenticated');
   }, []);
 
@@ -221,6 +235,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
       status,
       authContext,
       authError,
+      pendingSignupIntent,
       signIn,
       registerLandlord,
       completeLandlordOnboarding,
@@ -231,6 +246,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
       status,
       authContext,
       authError,
+      pendingSignupIntent,
       signIn,
       registerLandlord,
       completeLandlordOnboarding,

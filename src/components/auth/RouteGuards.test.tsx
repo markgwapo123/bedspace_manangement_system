@@ -236,4 +236,33 @@ describe('RouteGuards', () => {
     expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
     expect(screen.queryByText(/complete landlord setup/i)).not.toBeInTheDocument();
   });
+
+  it('never shows landlord onboarding to a tenant-intent session awaiting activation', () => {
+    render(
+      <AuthContext.Provider
+        value={makeAuthValue({
+          status: 'needs_onboarding',
+          pendingSignupIntent: 'TENANT',
+        })}
+      >
+        <MemoryRouter initialEntries={['/login']}>
+          <Routes>
+            <Route
+              path="/login"
+              element={
+                <GuestOnlyRoute>
+                  <h1>Login Screen</h1>
+                </GuestOnlyRoute>
+              }
+            />
+          </Routes>
+        </MemoryRouter>
+      </AuthContext.Provider>,
+    );
+
+    expect(
+      screen.getByRole('heading', { name: /tenant activation pending/i }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/complete landlord setup/i)).not.toBeInTheDocument();
+  });
 });

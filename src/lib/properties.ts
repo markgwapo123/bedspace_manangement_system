@@ -185,6 +185,7 @@ export function parseRoomSummaries(raw: unknown): RoomSummaryRow[] {
       isUnderMaintenance,
       isActive: Boolean(r.is_active),
       activeTenantCount,
+      pendingInviteCount: toNumber(r.pending_invite_count),
       roomStatus,
       paidBills: toNumber(r.paid_bills),
       partialBills: toNumber(r.partial_bills),

@@ -46,4 +46,16 @@ describe('toSafeErrorMessage', () => {
       toSafeErrorMessage({ code: 'weak_password', message: 'Password is too weak' }),
     ).toBe('Password is too weak. Choose a stronger password.');
   });
+
+  it('maps Phase 07 tenant and invitation SQL errors to clear safe messages', () => {
+    expect(
+      toSafeErrorMessage({ message: 'Move-out date cannot be earlier than move-in date' }),
+    ).toBe('Move-out date cannot be earlier than the move-in date.');
+    expect(
+      toSafeErrorMessage({ message: 'Selected room is unavailable or under maintenance' }),
+    ).toBe('The selected room is unavailable or currently under maintenance.');
+    expect(
+      toSafeErrorMessage({ message: 'Email address must be verified before accepting this invitation' }),
+    ).toBe('Please verify your email address before accepting this invitation.');
+  });
 });
