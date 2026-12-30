@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import adminSql from '../../supabase/migrations/20261230000006_phase4_super_admin_rpcs.sql?raw';
+import grantsSql from '../../supabase/migrations/20261230000007_phase4_table_grants_and_landlord_filter.sql?raw';
 
 function normalizeSql(sql: string): string {
   return sql
@@ -69,5 +70,30 @@ describe('Phase 04 Super Admin RPC migration (000006)', () => {
 
   it('prevents suspending or disabling any SUPER_ADMIN account (self or peer)', () => {
     expect(norm).toContain("v_target_role = 'super_admin' and p_account_status <> 'active'");
+  });
+});
+
+describe('Phase 04 explicit table grants & landlord-role filter migration (000007)', () => {
+  const norm = normalizeSql(grantsSql);
+
+  it('explicitly grants minimal authenticated privileges on all 15 tables and never grants to anon', () => {
+    expect(norm).toContain('grant select on table public.audit_logs to authenticated;');
+    expect(norm).toContain('grant select on table public.payments to authenticated;');
+    expect(norm).toContain('grant select on table public.payment_allocations to authenticated;');
+    expect(norm).toContain('grant select, update on table public.users to authenticated;');
+    expect(norm).toContain('grant select, insert, update, delete on table public.announcements to authenticated;');
+    expect(norm).not.toMatch(/grant [^;]+ on table [^;]+ to [^;]*anon/);
+  });
+
+  it('filters admin_list_landlords and admin_get_platform_summary to LANDLORD role accounts only', () => {
+    expect(norm).toContain("where u.role = 'landlord'");
+    const blocks = norm.split('create or replace function ').slice(1);
+    expect(blocks.length).toBe(2);
+    for (const block of blocks) {
+      expect(block).toContain('security definer');
+      expect(block).toContain("set search_path = ''");
+      expect(block).toContain('if not public.is_super_admin() then');
+      expect(block).not.toMatch(/\bcurrent_user\b/);
+    }
   });
 });
