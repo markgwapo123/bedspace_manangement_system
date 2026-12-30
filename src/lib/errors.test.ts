@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { toSafeErrorMessage } from './errors';
+
+describe('toSafeErrorMessage', () => {
+  it('never leaks raw SQL, Postgres codes, stack traces, or tokens', () => {
+    const rawDbError = new Error(
+      'ERROR 42P01: relation "public.users" does not exist at postgres://admin:secret@db.host/app',
+    );
+    const message = toSafeErrorMessage(rawDbError);
+
+    expect(message).not.toContain('42P01');
+    expect(message).not.toContain('public.users');
+    expect(message).not.toContain('postgres://');
+    expect(message).not.toContain('secret');
+    expect(message).toBe('Something went wrong. Please try again later.');
+  });
+
+  it('returns a friendly connectivity message for network failures', () => {
+    expect(toSafeErrorMessage(new TypeError('Failed to fetch'))).toBe(
+      'Unable to reach the server. Please check your connection and try again.',
+    );
+  });
+
+  it('returns a friendly timeout message for aborted requests', () => {
+    const abortErr = new Error('The operation was aborted');
+    abortErr.name = 'AbortError';
+    expect(toSafeErrorMessage(abortErr)).toBe(
+      'The request timed out. Please try again.',
+    );
+  });
+
+  it('handles non-Error objects and null safely', () => {
+    expect(
+      toSafeErrorMessage({ code: 'PGRST301', message: 'JWT expired eyJhbGciOi' }),
+    ).toBe('Authentication failed. Please sign in and try again.');
+    expect(toSafeErrorMessage(null)).toBe(
+      'Something went wrong. Please try again later.',
+    );
+  });
+});
