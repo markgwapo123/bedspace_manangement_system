@@ -11,6 +11,14 @@ import { AppShell } from './components/layout/AppShell';
 import { RoleShell } from './components/layout/RoleShell';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { getRoleHomePath } from './lib/auth';
+import { AdminAnnouncementsPage } from './pages/admin/AdminAnnouncementsPage';
+import { AdminAuditLogsPage } from './pages/admin/AdminAuditLogsPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminLandlordsPage } from './pages/admin/AdminLandlordsPage';
+import { AdminMonitoringPage } from './pages/admin/AdminMonitoringPage';
+import { AdminReportsPage } from './pages/admin/AdminReportsPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
+import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -114,26 +122,28 @@ export function AppRoutes() {
 
       {/* Super Admin Portal */}
       <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboardPage />} />
         <Route
-          index
-          element={
-            <PortalPlaceholderPage
-              title="Super Admin Dashboard"
-              description="Platform monitoring, landlord subscriptions, announcements, and immutable audit logs."
-              upcomingPhase="Phase 04"
-            />
-          }
+          path="landlords"
+          element={<AdminLandlordsPage key="landlords" mode="landlords" />}
         />
         <Route
-          path="*"
-          element={
-            <PortalPlaceholderPage
-              title="Super Admin Module"
-              description="Administrative management tools protected by SUPER_ADMIN role guards and PostgreSQL RLS."
-              upcomingPhase="Phase 04"
-            />
-          }
+          path="properties"
+          element={<AdminMonitoringPage key="properties" resource="properties" />}
         />
+        <Route
+          path="tenants"
+          element={<AdminMonitoringPage key="tenants" resource="tenants" />}
+        />
+        <Route
+          path="subscriptions"
+          element={<AdminLandlordsPage key="subscriptions" mode="subscriptions" />}
+        />
+        <Route path="transactions" element={<AdminTransactionsPage />} />
+        <Route path="reports" element={<AdminReportsPage />} />
+        <Route path="announcements" element={<AdminAnnouncementsPage />} />
+        <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+        <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
 
       {/* Landlord Portal */}

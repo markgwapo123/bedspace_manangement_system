@@ -628,6 +628,40 @@ export type Database = {
         Args: Record<string, never>;
         Returns: undefined;
       };
+      admin_get_platform_summary: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      admin_list_landlords: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      admin_activate_subscription: {
+        Args: {
+          p_landlord_id: string;
+          p_months: number;
+          p_plan_name?: string;
+          p_amount?: number;
+          p_reference_number?: string | null;
+          p_notes?: string | null;
+        };
+        Returns: Json;
+      };
+      admin_disable_subscription: {
+        Args: {
+          p_landlord_id: string;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
+      admin_set_user_account_status: {
+        Args: {
+          p_user_id: string;
+          p_account_status: AccountStatus;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       user_role: UserRole;
