@@ -1,0 +1,598 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type UserRole = 'SUPER_ADMIN' | 'LANDLORD' | 'TENANT';
+export type AccountStatus = 'ACTIVE' | 'SUSPENDED' | 'DISABLED';
+export type SubscriptionStatus = 'TRIAL' | 'ACTIVE' | 'EXPIRED' | 'DISABLED';
+export type TenantStatus = 'PENDING_INVITE' | 'ACTIVE' | 'MOVED_OUT';
+export type InvitationStatus = 'PENDING' | 'ACCEPTED' | 'EXPIRED' | 'REVOKED';
+export type BillStatus = 'UNPAID' | 'PARTIAL' | 'PAID' | 'OVERDUE' | 'VOID';
+export type PaymentMethod =
+  | 'CASH'
+  | 'BANK_TRANSFER'
+  | 'GCASH'
+  | 'MAYA'
+  | 'CHECK'
+  | 'OTHER';
+export type NotificationType =
+  | 'UPCOMING_5D'
+  | 'DUE_TODAY'
+  | 'OVERDUE_DAILY'
+  | 'MANUAL_ALERT';
+export type NotificationStatus = 'PENDING' | 'SENT' | 'CANCELLED' | 'FAILED';
+export type PlatformTransactionType =
+  | 'ACTIVATION'
+  | 'RENEWAL'
+  | 'REACTIVATION'
+  | 'ADJUSTMENT';
+
+export type Database = {
+  public: {
+    Tables: {
+      users: {
+        Row: {
+          id: string;
+          email: string;
+          full_name: string;
+          phone: string | null;
+          role: UserRole;
+          account_status: AccountStatus;
+          email_verified_at: string | null;
+          last_login_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          email: string;
+          full_name?: string;
+          phone?: string | null;
+          role: UserRole;
+          account_status?: AccountStatus;
+          email_verified_at?: string | null;
+          last_login_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          full_name?: string;
+          phone?: string | null;
+          role?: UserRole;
+          account_status?: AccountStatus;
+          email_verified_at?: string | null;
+          last_login_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      landlord_profiles: {
+        Row: {
+          id: string;
+          user_id: string;
+          business_name: string;
+          contact_email: string | null;
+          contact_phone: string | null;
+          address: string | null;
+          timezone: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          business_name: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          address?: string | null;
+          timezone?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          business_name?: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          address?: string | null;
+          timezone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      subscriptions: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          plan_name: string;
+          status: SubscriptionStatus;
+          trial_starts_at: string;
+          trial_ends_at: string;
+          current_period_starts_at: string | null;
+          current_period_ends_at: string | null;
+          activated_by: string | null;
+          activated_at: string | null;
+          expired_at: string | null;
+          disabled_at: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          plan_name?: string;
+          status?: SubscriptionStatus;
+          trial_starts_at: string;
+          trial_ends_at: string;
+          current_period_starts_at?: string | null;
+          current_period_ends_at?: string | null;
+          activated_by?: string | null;
+          activated_at?: string | null;
+          expired_at?: string | null;
+          disabled_at?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          plan_name?: string;
+          status?: SubscriptionStatus;
+          trial_starts_at?: string;
+          trial_ends_at?: string;
+          current_period_starts_at?: string | null;
+          current_period_ends_at?: string | null;
+          activated_by?: string | null;
+          activated_at?: string | null;
+          expired_at?: string | null;
+          disabled_at?: string | null;
+          notes?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      properties: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          name: string;
+          address: string;
+          description: string | null;
+          timezone: string;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          name: string;
+          address: string;
+          description?: string | null;
+          timezone?: string;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          name?: string;
+          address?: string;
+          description?: string | null;
+          timezone?: string;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      rooms: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          property_id: string;
+          room_number: string;
+          room_type: string;
+          capacity: number;
+          monthly_rate: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          property_id: string;
+          room_number: string;
+          room_type: string;
+          capacity: number;
+          monthly_rate: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          room_number?: string;
+          room_type?: string;
+          capacity?: number;
+          monthly_rate?: number;
+          is_active?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      tenants: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          user_id: string | null;
+          property_id: string;
+          room_id: string | null;
+          full_name: string;
+          email: string;
+          phone: string | null;
+          emergency_contact: string | null;
+          status: TenantStatus;
+          move_in_date: string;
+          move_out_date: string | null;
+          monthly_rent: number;
+          security_deposit: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          user_id?: string | null;
+          property_id: string;
+          room_id?: string | null;
+          full_name: string;
+          email: string;
+          phone?: string | null;
+          emergency_contact?: string | null;
+          status?: TenantStatus;
+          move_in_date: string;
+          move_out_date?: string | null;
+          monthly_rent: number;
+          security_deposit?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          property_id?: string;
+          room_id?: string | null;
+          full_name?: string;
+          email?: string;
+          phone?: string | null;
+          emergency_contact?: string | null;
+          status?: TenantStatus;
+          move_in_date?: string;
+          move_out_date?: string | null;
+          monthly_rent?: number;
+          security_deposit?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      invitations: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          tenant_id: string;
+          email: string;
+          token_hash: string;
+          status: InvitationStatus;
+          expires_at: string;
+          accepted_at: string | null;
+          created_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          tenant_id: string;
+          email: string;
+          token_hash: string;
+          status?: InvitationStatus;
+          expires_at: string;
+          accepted_at?: string | null;
+          created_by: string;
+          created_at?: string;
+        };
+        Update: {
+          status?: InvitationStatus;
+          accepted_at?: string | null;
+        };
+        Relationships: [];
+      };
+      rental_bills: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          tenant_id: string;
+          property_id: string;
+          room_id: string;
+          billing_period_start: string;
+          billing_period_end: string;
+          due_date: string;
+          amount_due: number;
+          amount_paid: number;
+          balance: number;
+          status: BillStatus;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          tenant_id: string;
+          property_id: string;
+          room_id: string;
+          billing_period_start: string;
+          billing_period_end: string;
+          due_date: string;
+          amount_due: number;
+          status?: 'UNPAID' | 'OVERDUE';
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          due_date?: string;
+          status?: 'UNPAID' | 'OVERDUE' | 'VOID';
+          notes?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      payments: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          tenant_id: string;
+          amount: number;
+          payment_date: string;
+          method: PaymentMethod;
+          reference_number: string | null;
+          notes: string | null;
+          is_reversal: boolean;
+          reverses_payment_id: string | null;
+          recorded_by: string;
+          created_at: string;
+        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      payment_allocations: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          tenant_id: string;
+          payment_id: string;
+          bill_id: string;
+          amount_allocated: number;
+          created_at: string;
+        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      expenses: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          property_id: string | null;
+          category: string;
+          description: string;
+          amount: number;
+          expense_date: string;
+          recorded_by: string;
+          is_void: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          property_id?: string | null;
+          category: string;
+          description: string;
+          amount: number;
+          expense_date: string;
+          recorded_by: string;
+          is_void?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          property_id?: string | null;
+          category?: string;
+          description?: string;
+          amount?: number;
+          expense_date?: string;
+          is_void?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      notifications: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          tenant_id: string;
+          bill_id: string | null;
+          type: NotificationType;
+          title: string;
+          message: string;
+          idempotency_key: string | null;
+          scheduled_for: string | null;
+          sent_at: string;
+          read_at: string | null;
+          status: NotificationStatus;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          tenant_id: string;
+          bill_id?: string | null;
+          type: NotificationType;
+          title: string;
+          message: string;
+          idempotency_key?: string | null;
+          scheduled_for?: string | null;
+          sent_at?: string;
+          read_at?: string | null;
+          status?: NotificationStatus;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          read_at?: string | null;
+          status?: NotificationStatus;
+        };
+        Relationships: [];
+      };
+      announcements: {
+        Row: {
+          id: string;
+          title: string;
+          body: string;
+          target_role: UserRole | null;
+          is_published: boolean;
+          published_at: string | null;
+          expires_at: string | null;
+          created_by: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          body: string;
+          target_role?: UserRole | null;
+          is_published?: boolean;
+          published_at?: string | null;
+          expires_at?: string | null;
+          created_by: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          title?: string;
+          body?: string;
+          target_role?: UserRole | null;
+          is_published?: boolean;
+          published_at?: string | null;
+          expires_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      platform_transactions: {
+        Row: {
+          id: string;
+          landlord_id: string;
+          subscription_id: string;
+          amount: number;
+          currency: string;
+          transaction_type: PlatformTransactionType;
+          reference_number: string | null;
+          notes: string | null;
+          recorded_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          landlord_id: string;
+          subscription_id: string;
+          amount: number;
+          currency?: string;
+          transaction_type: PlatformTransactionType;
+          reference_number?: string | null;
+          notes?: string | null;
+          recorded_by: string;
+          created_at?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      audit_logs: {
+        Row: {
+          id: string;
+          actor_user_id: string | null;
+          actor_role: UserRole | null;
+          landlord_id: string | null;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          metadata: Json;
+          created_at: string;
+        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: {
+      health_check: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      current_user_role: {
+        Args: Record<string, never>;
+        Returns: UserRole | null;
+      };
+      is_super_admin: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+      current_landlord_id: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      current_landlord_has_active_subscription: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+      current_user_tenant_ids: {
+        Args: Record<string, never>;
+        Returns: string[];
+      };
+      current_active_tenant_id: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      current_active_tenant_property_id: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      current_active_tenant_room_id: {
+        Args: Record<string, never>;
+        Returns: string | null;
+      };
+      current_tenant_landlord_has_active_subscription: {
+        Args: Record<string, never>;
+        Returns: boolean;
+      };
+    };
+    Enums: {
+      user_role: UserRole;
+      account_status: AccountStatus;
+      subscription_status: SubscriptionStatus;
+      tenant_status: TenantStatus;
+      invitation_status: InvitationStatus;
+      bill_status: BillStatus;
+      payment_method: PaymentMethod;
+      notification_type: NotificationType;
+      notification_status: NotificationStatus;
+      platform_transaction_type: PlatformTransactionType;
+    };
+    CompositeTypes: Record<string, never>;
+  };
+}
