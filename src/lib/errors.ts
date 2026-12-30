@@ -20,6 +20,9 @@ const AUTH_PATTERNS = [
 const EMAIL_UNCONFIRMED_PATTERNS = ['email not confirmed'];
 const USER_EXISTS_PATTERNS = ['user already registered', 'already been registered'];
 const RATE_LIMIT_PATTERNS = ['rate limit', 'too many requests', 'over_email_send_rate_limit'];
+const SAME_PASSWORD_PATTERNS = ['same_password', 'different from the old password', 'should be different'];
+const WEAK_PASSWORD_PATTERNS = ['weak_password', 'password is too weak'];
+const REAUTH_PATTERNS = ['reauthentication_needed', 'reauthentication required'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -61,6 +64,15 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (RATE_LIMIT_PATTERNS.some((p) => text.includes(p))) {
     return 'Too many attempts. Please wait a moment and try again.';
+  }
+  if (SAME_PASSWORD_PATTERNS.some((p) => text.includes(p))) {
+    return 'New password must be different from your current password.';
+  }
+  if (WEAK_PASSWORD_PATTERNS.some((p) => text.includes(p))) {
+    return 'Password is too weak. Choose a stronger password.';
+  }
+  if (REAUTH_PATTERNS.some((p) => text.includes(p))) {
+    return 'Please sign in again before changing your password.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

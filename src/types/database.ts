@@ -662,6 +662,20 @@ export type Database = {
         };
         Returns: Json;
       };
+      landlord_get_dashboard_summary: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      landlord_update_profile: {
+        Args: {
+          p_business_name: string;
+          p_contact_email?: string | null;
+          p_contact_phone?: string | null;
+          p_address?: string | null;
+          p_timezone?: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       user_role: UserRole;

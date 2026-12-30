@@ -37,4 +37,13 @@ describe('toSafeErrorMessage', () => {
       'Something went wrong. Please try again later.',
     );
   });
+
+  it('maps password update errors to clear safe messages without leaking internals', () => {
+    expect(
+      toSafeErrorMessage({ code: 'same_password', message: 'New password should be different' }),
+    ).toBe('New password must be different from your current password.');
+    expect(
+      toSafeErrorMessage({ code: 'weak_password', message: 'Password is too weak' }),
+    ).toBe('Password is too weak. Choose a stronger password.');
+  });
 });

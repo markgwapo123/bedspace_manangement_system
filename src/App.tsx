@@ -21,6 +21,9 @@ import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
+import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
+import { LandlordSettingsPage } from './pages/landlord/LandlordSettingsPage';
+import { LandlordSubscriptionPage } from './pages/landlord/LandlordSubscriptionPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { PortalPlaceholderPage } from './pages/portal/PortalPlaceholderPage';
@@ -149,27 +152,9 @@ export function AppRoutes() {
       {/* Landlord Portal */}
       <Route path="/landlord" element={<LandlordLayout />}>
         {/* Subscription view remains accessible even if expired */}
-        <Route
-          path="subscription"
-          element={
-            <PortalPlaceholderPage
-              title="Subscription & Trial"
-              description="View your free trial status, billing period, and administrator activation instructions."
-              upcomingPhase="Phase 05"
-            />
-          }
-        />
+        <Route path="subscription" element={<LandlordSubscriptionPage />} />
         <Route element={<LandlordManagedGuard />}>
-          <Route
-            index
-            element={
-              <PortalPlaceholderPage
-                title="Landlord Dashboard"
-                description="Portfolio summary of properties, room occupancy, tenant payment statuses, collections, and outstanding balances."
-                upcomingPhase="Phase 05–06"
-              />
-            }
-          />
+          <Route index element={<LandlordDashboardPage />} />
           <Route
             path="properties"
             element={
@@ -250,16 +235,7 @@ export function AppRoutes() {
               />
             }
           />
-          <Route
-            path="settings"
-            element={
-              <PortalPlaceholderPage
-                title="Landlord Settings"
-                description="Manage business profile, contact information, and property timezone."
-                upcomingPhase="Phase 05"
-              />
-            }
-          />
+          <Route path="settings" element={<LandlordSettingsPage />} />
         </Route>
       </Route>
 
