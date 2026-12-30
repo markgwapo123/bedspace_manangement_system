@@ -1,0 +1,25 @@
+# Logs & OS
+logs
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Environment & secrets (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+supabase/.temp/
+supabase/.branches/
+
+# Editor & tooling scratch
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.superpowers/
