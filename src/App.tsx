@@ -22,7 +22,9 @@ import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
 import { ActivateTenantPage } from './pages/auth/ActivateTenantPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
+import { LandlordBillingPage } from './pages/landlord/LandlordBillingPage';
 import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
+import { LandlordPaymentsPage } from './pages/landlord/LandlordPaymentsPage';
 import { LandlordPropertiesPage } from './pages/landlord/LandlordPropertiesPage';
 import { LandlordRoomsPage } from './pages/landlord/LandlordRoomsPage';
 import { LandlordSettingsPage } from './pages/landlord/LandlordSettingsPage';
@@ -163,26 +165,8 @@ export function AppRoutes() {
           <Route path="properties" element={<LandlordPropertiesPage />} />
           <Route path="rooms" element={<LandlordRoomsPage />} />
           <Route path="tenants" element={<LandlordTenantsPage />} />
-          <Route
-            path="billing"
-            element={
-              <PortalPlaceholderPage
-                title="Rent & Billing"
-                description="Generate monthly rent bills with adjustments, due dates, and balance tracking."
-                upcomingPhase="Phase 08"
-              />
-            }
-          />
-          <Route
-            path="payments"
-            element={
-              <PortalPlaceholderPage
-                title="Payments"
-                description="Record payments atomically across bills with immutable reversal history."
-                upcomingPhase="Phase 08"
-              />
-            }
-          />
+          <Route path="billing" element={<LandlordBillingPage />} />
+          <Route path="payments" element={<LandlordPaymentsPage />} />
           <Route
             path="alerts"
             element={

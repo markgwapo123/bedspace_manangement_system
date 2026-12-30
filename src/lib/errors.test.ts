@@ -58,4 +58,19 @@ describe('toSafeErrorMessage', () => {
       toSafeErrorMessage({ message: 'Email address must be verified before accepting this invitation' }),
     ).toBe('Please verify your email address before accepting this invitation.');
   });
+
+  it('maps Phase 08 billing and payment SQL errors to clear safe messages', () => {
+    expect(toSafeErrorMessage({ message: 'Bill not found' })).toBe(
+      'The requested bill could not be found.',
+    );
+    expect(toSafeErrorMessage({ message: 'Payment not found' })).toBe(
+      'The requested payment could not be found.',
+    );
+    expect(
+      toSafeErrorMessage({ message: 'Payment amount exceeds tenant total open balance' }),
+    ).toBe('Payment amount exceeds the open bill balance.');
+    expect(
+      toSafeErrorMessage({ message: 'Payment has already been reversed' }),
+    ).toBe('This payment has already been reversed or cannot be reversed.');
+  });
 });

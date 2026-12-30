@@ -347,32 +347,8 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: {
-          id?: string;
-          landlord_id: string;
-          tenant_id: string;
-          property_id: string;
-          room_id: string;
-          billing_period_start: string;
-          billing_period_end: string;
-          due_date: string;
-          base_rent?: number | null;
-          adjustments?: number;
-          amount_due: number;
-          status?: 'UNPAID' | 'OVERDUE';
-          notes?: string | null;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          due_date?: string;
-          base_rent?: number | null;
-          adjustments?: number;
-          amount_due?: number;
-          status?: 'UNPAID' | 'OVERDUE' | 'VOID';
-          notes?: string | null;
-          updated_at?: string;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       payments: {
@@ -780,6 +756,64 @@ export type Database = {
       accept_tenant_invitation: {
         Args: {
           p_token: string;
+        };
+        Returns: Json;
+      };
+      landlord_list_bills: {
+        Args: {
+          p_property_id?: string | null;
+          p_tenant_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_create_bill: {
+        Args: {
+          p_tenant_id: string;
+          p_billing_period_start: string;
+          p_billing_period_end: string;
+          p_due_date: string;
+          p_base_rent: number;
+          p_adjustments?: number;
+          p_notes?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_generate_monthly_bills: {
+        Args: {
+          p_billing_month: string;
+          p_property_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_void_bill: {
+        Args: {
+          p_bill_id: string;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_list_payments: {
+        Args: {
+          p_tenant_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_record_payment: {
+        Args: {
+          p_tenant_id: string;
+          p_amount: number;
+          p_payment_date: string;
+          p_method: PaymentMethod;
+          p_reference_number?: string | null;
+          p_notes?: string | null;
+          p_allocations?: Json | null;
+        };
+        Returns: Json;
+      };
+      landlord_reverse_payment: {
+        Args: {
+          p_payment_id: string;
+          p_reason: string;
         };
         Returns: Json;
       };

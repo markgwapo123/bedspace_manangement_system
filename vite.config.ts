@@ -7,9 +7,19 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          supabase: ['@supabase/supabase-js'],
+        manualChunks(id) {
+          if (id.includes('node_modules/@supabase/')) return 'supabase';
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/react-router')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('node_modules/lucide-react/')) return 'icons';
+          if (id.includes('/src/pages/admin/')) return 'portal-admin';
+          if (id.includes('/src/pages/landlord/')) return 'portal-landlord';
+          return undefined;
         },
       },
     },

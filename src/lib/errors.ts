@@ -55,6 +55,27 @@ const ACCOUNT_INACTIVE_PATTERNS = ['account is not active'];
 const INVITE_INVALID_PATTERNS = ['invalid or expired invitation token', 'invitation is no longer valid'];
 const INVITE_EMAIL_MISMATCH_PATTERNS = ['signed-in email does not match this invitation'];
 const NON_TENANT_ROLE_PATTERNS = ['belongs to a non-tenant role', 'already has an active tenancy'];
+const DUPLICATE_BILL_PERIOD_PATTERNS = ['rental_bills_tenant_period_active_uidx'];
+const VOID_PAID_BILL_PATTERNS = ['cannot void a bill with allocated payments'];
+const PAYMENT_OVER_BALANCE_PATTERNS = [
+  'payment amount exceeds tenant total open balance',
+  'payment amount exceeds open bill balance',
+];
+const PAYMENT_ALLOC_MISMATCH_PATTERNS = [
+  'allocated amounts must equal the total payment amount',
+  'duplicate bill ids in payment allocation',
+  'one or more selected bills are invalid or voided',
+  'manual allocations must be a non-empty array of bills',
+];
+const PAYMENT_REVERSAL_BLOCK_PATTERNS = [
+  'payment has already been reversed',
+  'payments_reverses_payment_uidx',
+  'reversal entries cannot be reversed',
+];
+const BILL_ACTIVE_TENANT_ONLY_PATTERNS = ['bills can only be created for active tenants'];
+const BILL_NOT_FOUND_PATTERNS = ['bill not found'];
+const PAYMENT_NOT_FOUND_PATTERNS = ['payment not found'];
+const BILL_PERIOD_ORDER_PATTERNS = ['billing period end date cannot be earlier than start date'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -162,6 +183,33 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (NON_TENANT_ROLE_PATTERNS.some((p) => text.includes(p))) {
     return 'This account cannot accept this tenant invitation.';
+  }
+  if (DUPLICATE_BILL_PERIOD_PATTERNS.some((p) => text.includes(p))) {
+    return 'An active bill already exists for this tenant and billing period.';
+  }
+  if (VOID_PAID_BILL_PATTERNS.some((p) => text.includes(p))) {
+    return 'Cannot void a bill that already has payments. Reverse the payment first.';
+  }
+  if (PAYMENT_OVER_BALANCE_PATTERNS.some((p) => text.includes(p))) {
+    return 'Payment amount exceeds the open bill balance.';
+  }
+  if (PAYMENT_ALLOC_MISMATCH_PATTERNS.some((p) => text.includes(p))) {
+    return 'Check your bill allocations: amounts must be valid, unique, and equal the payment total.';
+  }
+  if (PAYMENT_REVERSAL_BLOCK_PATTERNS.some((p) => text.includes(p))) {
+    return 'This payment has already been reversed or cannot be reversed.';
+  }
+  if (BILL_ACTIVE_TENANT_ONLY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Bills can only be created for active tenants assigned to a room.';
+  }
+  if (BILL_NOT_FOUND_PATTERNS.some((p) => text.includes(p))) {
+    return 'The requested bill could not be found.';
+  }
+  if (PAYMENT_NOT_FOUND_PATTERNS.some((p) => text.includes(p))) {
+    return 'The requested payment could not be found.';
+  }
+  if (BILL_PERIOD_ORDER_PATTERNS.some((p) => text.includes(p))) {
+    return 'Billing period end date cannot be earlier than the start date.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';
