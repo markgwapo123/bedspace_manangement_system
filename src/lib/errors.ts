@@ -77,8 +77,15 @@ const BILL_ACTIVE_TENANT_ONLY_PATTERNS = ['bills can only be created for active 
 const BILL_NOT_FOUND_PATTERNS = ['bill not found'];
 const PAYMENT_NOT_FOUND_PATTERNS = ['payment not found'];
 const BILL_PERIOD_ORDER_PATTERNS = ['billing period end date cannot be earlier than start date'];
-const TENANT_READ_ONLY_PATTERNS = ['profile contact updates are unavailable while in read-only mode'];
+const TENANT_READ_ONLY_PATTERNS = [
+  'profile contact updates are unavailable while in read-only mode',
+];
+const TENANT_NOTIF_READ_ONLY_PATTERNS = [
+  'notification updates are unavailable while in read-only mode',
+];
 const TENANT_ACCOUNT_REQUIRED_PATTERNS = ['active tenant account required'];
+const MANUAL_ALERT_ACTIVE_ONLY_PATTERNS = ['manual alerts can only be sent to active tenants'];
+const ALERT_BILL_INVALID_PATTERNS = ['selected bill is invalid or voided'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -217,8 +224,17 @@ export function toSafeErrorMessage(error: unknown): string {
   if (TENANT_READ_ONLY_PATTERNS.some((p) => text.includes(p))) {
     return 'Contact details cannot be updated while your account is in read-only mode.';
   }
+  if (TENANT_NOTIF_READ_ONLY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Notifications cannot be updated while your account is in read-only mode.';
+  }
   if (TENANT_ACCOUNT_REQUIRED_PATTERNS.some((p) => text.includes(p))) {
     return 'An active tenant account is required to access this section.';
+  }
+  if (MANUAL_ALERT_ACTIVE_ONLY_PATTERNS.some((p) => text.includes(p))) {
+    return 'Manual rent alerts can only be sent to active tenants.';
+  }
+  if (ALERT_BILL_INVALID_PATTERNS.some((p) => text.includes(p))) {
+    return 'The linked bill is invalid or has been voided.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';

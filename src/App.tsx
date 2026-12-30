@@ -22,6 +22,7 @@ import { AdminTransactionsPage } from './pages/admin/AdminTransactionsPage';
 import { ActivateTenantPage } from './pages/auth/ActivateTenantPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
+import { LandlordAlertsPage } from './pages/landlord/LandlordAlertsPage';
 import { LandlordBillingPage } from './pages/landlord/LandlordBillingPage';
 import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
 import { LandlordPaymentsPage } from './pages/landlord/LandlordPaymentsPage';
@@ -36,6 +37,7 @@ import { PortalPlaceholderPage } from './pages/portal/PortalPlaceholderPage';
 import { SystemStatusPage } from './pages/SystemStatusPage';
 import { TenantBoardingHousePage } from './pages/tenant/TenantBoardingHousePage';
 import { TenantHomePage } from './pages/tenant/TenantHomePage';
+import { TenantNotificationsPage } from './pages/tenant/TenantNotificationsPage';
 import { TenantPaymentsPage } from './pages/tenant/TenantPaymentsPage';
 import { TenantProfilePage } from './pages/tenant/TenantProfilePage';
 import { TenantRentPage } from './pages/tenant/TenantRentPage';
@@ -172,16 +174,7 @@ export function AppRoutes() {
           <Route path="tenants" element={<LandlordTenantsPage />} />
           <Route path="billing" element={<LandlordBillingPage />} />
           <Route path="payments" element={<LandlordPaymentsPage />} />
-          <Route
-            path="alerts"
-            element={
-              <PortalPlaceholderPage
-                title="Rent Alerts"
-                description="Monitor automated rent reminders and send manual one-way rent alerts."
-                upcomingPhase="Phase 10"
-              />
-            }
-          />
+          <Route path="alerts" element={<LandlordAlertsPage />} />
           <Route
             path="expenses"
             element={
@@ -212,16 +205,7 @@ export function AppRoutes() {
         <Route path="boarding-house" element={<TenantBoardingHousePage />} />
         <Route path="rent" element={<TenantRentPage />} />
         <Route path="payments" element={<TenantPaymentsPage />} />
-        <Route
-          path="notifications"
-          element={
-            <PortalPlaceholderPage
-              title="Notifications"
-              description="View upcoming, due-today, overdue, and manual landlord rent alerts."
-              upcomingPhase="Phase 10"
-            />
-          }
-        />
+        <Route path="notifications" element={<TenantNotificationsPage />} />
         <Route path="profile" element={<TenantProfilePage />} />
       </Route>
 

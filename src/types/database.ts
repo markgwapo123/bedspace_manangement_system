@@ -442,26 +442,8 @@ export type Database = {
           created_by: string | null;
           created_at: string;
         };
-        Insert: {
-          id?: string;
-          landlord_id: string;
-          tenant_id: string;
-          bill_id?: string | null;
-          type: NotificationType;
-          title: string;
-          message: string;
-          idempotency_key?: string | null;
-          scheduled_for?: string | null;
-          sent_at?: string;
-          read_at?: string | null;
-          status?: NotificationStatus;
-          created_by?: string | null;
-          created_at?: string;
-        };
-        Update: {
-          read_at?: string | null;
-          status?: NotificationStatus;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       announcements: {
@@ -834,6 +816,36 @@ export type Database = {
           p_phone?: string | null;
           p_address?: string | null;
           p_emergency_contact?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_run_due_reminders: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      landlord_list_notifications: {
+        Args: {
+          p_tenant_id?: string | null;
+          p_type?: NotificationType | null;
+        };
+        Returns: Json;
+      };
+      landlord_send_manual_alert: {
+        Args: {
+          p_tenant_id: string;
+          p_title: string;
+          p_message: string;
+          p_bill_id?: string | null;
+        };
+        Returns: Json;
+      };
+      tenant_list_notifications: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      tenant_mark_notifications_read: {
+        Args: {
+          p_notification_id?: string | null;
         };
         Returns: Json;
       };

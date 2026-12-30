@@ -73,4 +73,12 @@ describe('toSafeErrorMessage', () => {
       toSafeErrorMessage({ message: 'Payment has already been reversed' }),
     ).toBe('This payment has already been reversed or cannot be reversed.');
   });
+
+  it('maps tenant notification read-only errors without mentioning contact details', () => {
+    expect(
+      toSafeErrorMessage({
+        message: 'Notification updates are unavailable while in read-only mode',
+      }),
+    ).toBe('Notifications cannot be updated while your account is in read-only mode.');
+  });
 });

@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -9,13 +9,22 @@ export function useModalFocus(
   onRequestClose: () => void,
   canClose: boolean = true,
 ) {
+  const canCloseRef = useRef(canClose);
+  const onCloseRef = useRef(onRequestClose);
+
+  useEffect(() => {
+    canCloseRef.current = canClose;
+    onCloseRef.current = onRequestClose;
+  }, [canClose, onRequestClose]);
+
   useEffect(() => {
     if (!isOpen) return;
     const prevActive = document.activeElement as HTMLElement | null;
     const container = containerRef.current;
 
     if (container) {
-      const focusables = container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      const focusables =
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
       if (focusables.length > 0) {
         focusables[0].focus();
       } else {
@@ -25,7 +34,7 @@ export function useModalFocus(
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (canClose) onRequestClose();
+        if (canCloseRef.current) onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !container) return;
@@ -51,5 +60,5 @@ export function useModalFocus(
         prevActive.focus();
       }
     };
-  }, [isOpen, containerRef, onRequestClose, canClose]);
+  }, [isOpen, containerRef]);
 }
