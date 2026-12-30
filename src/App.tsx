@@ -25,15 +25,16 @@ import { RegisterLandlordPage } from './pages/auth/RegisterLandlordPage';
 import { LandlordAlertsPage } from './pages/landlord/LandlordAlertsPage';
 import { LandlordBillingPage } from './pages/landlord/LandlordBillingPage';
 import { LandlordDashboardPage } from './pages/landlord/LandlordDashboardPage';
+import { LandlordExpensesPage } from './pages/landlord/LandlordExpensesPage';
 import { LandlordPaymentsPage } from './pages/landlord/LandlordPaymentsPage';
 import { LandlordPropertiesPage } from './pages/landlord/LandlordPropertiesPage';
+import { LandlordReportsPage } from './pages/landlord/LandlordReportsPage';
 import { LandlordRoomsPage } from './pages/landlord/LandlordRoomsPage';
 import { LandlordSettingsPage } from './pages/landlord/LandlordSettingsPage';
 import { LandlordSubscriptionPage } from './pages/landlord/LandlordSubscriptionPage';
 import { LandlordTenantsPage } from './pages/landlord/LandlordTenantsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { OverviewPage } from './pages/OverviewPage';
-import { PortalPlaceholderPage } from './pages/portal/PortalPlaceholderPage';
 import { SystemStatusPage } from './pages/SystemStatusPage';
 import { TenantBoardingHousePage } from './pages/tenant/TenantBoardingHousePage';
 import { TenantHomePage } from './pages/tenant/TenantHomePage';
@@ -175,26 +176,8 @@ export function AppRoutes() {
           <Route path="billing" element={<LandlordBillingPage />} />
           <Route path="payments" element={<LandlordPaymentsPage />} />
           <Route path="alerts" element={<LandlordAlertsPage />} />
-          <Route
-            path="expenses"
-            element={
-              <PortalPlaceholderPage
-                title="Expenses"
-                description="Track operating expenses with optional private receipt attachments."
-                upcomingPhase="Phase 11"
-              />
-            }
-          />
-          <Route
-            path="reports"
-            element={
-              <PortalPlaceholderPage
-                title="Reports & Analytics"
-                description="Review rental collections, outstanding balances, room occupancy, and net income."
-                upcomingPhase="Phase 11"
-              />
-            }
-          />
+          <Route path="expenses" element={<LandlordExpensesPage />} />
+          <Route path="reports" element={<LandlordReportsPage />} />
           <Route path="settings" element={<LandlordSettingsPage />} />
         </Route>
       </Route>

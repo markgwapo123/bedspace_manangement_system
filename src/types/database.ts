@@ -399,30 +399,8 @@ export type Database = {
           created_at: string;
           updated_at: string;
         };
-        Insert: {
-          id?: string;
-          landlord_id: string;
-          property_id?: string | null;
-          category: string;
-          description: string;
-          amount: number;
-          expense_date: string;
-          receipt_path?: string | null;
-          recorded_by: string;
-          is_void?: boolean;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          property_id?: string | null;
-          category?: string;
-          description?: string;
-          amount?: number;
-          expense_date?: string;
-          receipt_path?: string | null;
-          is_void?: boolean;
-          updated_at?: string;
-        };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
         Relationships: [];
       };
       notifications: {
@@ -846,6 +824,42 @@ export type Database = {
       tenant_mark_notifications_read: {
         Args: {
           p_notification_id?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_list_expenses: {
+        Args: {
+          p_property_id?: string | null;
+          p_start_date?: string | null;
+          p_end_date?: string | null;
+          p_include_void?: boolean;
+        };
+        Returns: Json;
+      };
+      landlord_save_expense: {
+        Args: {
+          p_id?: string | null;
+          p_property_id?: string | null;
+          p_category: string;
+          p_description: string;
+          p_amount: number;
+          p_expense_date: string;
+          p_receipt_path?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_void_expense: {
+        Args: {
+          p_expense_id: string;
+          p_reason?: string | null;
+        };
+        Returns: Json;
+      };
+      landlord_get_operational_report: {
+        Args: {
+          p_start_date: string;
+          p_end_date: string;
+          p_property_id?: string | null;
         };
         Returns: Json;
       };

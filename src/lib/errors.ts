@@ -86,6 +86,16 @@ const TENANT_NOTIF_READ_ONLY_PATTERNS = [
 const TENANT_ACCOUNT_REQUIRED_PATTERNS = ['active tenant account required'];
 const MANUAL_ALERT_ACTIVE_ONLY_PATTERNS = ['manual alerts can only be sent to active tenants'];
 const ALERT_BILL_INVALID_PATTERNS = ['selected bill is invalid or voided'];
+const EXPENSE_VOIDED_EDIT_PATTERNS = ['voided expenses cannot be edited'];
+const EXPENSE_NOT_FOUND_PATTERNS = ['expense not found'];
+const INVALID_RECEIPT_PATH_PATTERNS = ['invalid receipt storage path'];
+const REPORT_RANGE_PATTERNS = [
+  'end date cannot be earlier than start date',
+  'report date range cannot exceed 5 years',
+];
+const STORAGE_NOT_FOUND_PATTERNS = ['bucket not found', 'object not found'];
+const STORAGE_LIMIT_PATTERNS = ['maximum allowed size', 'payload too large', 'entity too large'];
+const STORAGE_MIME_PATTERNS = ['mime type', 'invalid_mime_type'];
 
 function extractRawSignals(error: unknown): { name: string; text: string } {
   if (error instanceof Error) {
@@ -235,6 +245,27 @@ export function toSafeErrorMessage(error: unknown): string {
   }
   if (ALERT_BILL_INVALID_PATTERNS.some((p) => text.includes(p))) {
     return 'The linked bill is invalid or has been voided.';
+  }
+  if (EXPENSE_VOIDED_EDIT_PATTERNS.some((p) => text.includes(p))) {
+    return 'Voided expenses are read-only and cannot be edited.';
+  }
+  if (EXPENSE_NOT_FOUND_PATTERNS.some((p) => text.includes(p))) {
+    return 'The requested expense could not be found.';
+  }
+  if (INVALID_RECEIPT_PATH_PATTERNS.some((p) => text.includes(p))) {
+    return 'Invalid receipt file reference. Please re-upload the receipt.';
+  }
+  if (REPORT_RANGE_PATTERNS.some((p) => text.includes(p))) {
+    return 'Choose a valid report date range (end date on or after start date, up to 5 years).';
+  }
+  if (STORAGE_NOT_FOUND_PATTERNS.some((p) => text.includes(p))) {
+    return 'Receipt storage is unavailable or the receipt file could not be found.';
+  }
+  if (STORAGE_LIMIT_PATTERNS.some((p) => text.includes(p))) {
+    return 'Receipt file exceeds the 5 MB upload limit.';
+  }
+  if (STORAGE_MIME_PATTERNS.some((p) => text.includes(p))) {
+    return 'Receipt file format is not supported. Use JPEG, PNG, WebP, or PDF.';
   }
   if (AUTH_PATTERNS.some((p) => text.includes(p))) {
     return 'Authentication failed. Please sign in and try again.';
